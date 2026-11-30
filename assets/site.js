@@ -43,19 +43,33 @@
     }
     if (mx) w.hidden = n > mx;
   });
-  /* bandeau des echeances : compte en jours, repartition entre les deux lignes (avant et apres la frontiere), vitesse constante */
-  all('.tk-t').forEach(function (t) {
-    var far = t.getAttribute('data-tkr') === '1', cut = +(t.getAttribute('data-tkc') || 548), vis = 0;
-    all('.tk-i', t).forEach(function (c) {
-      var n = days(c.getAttribute('data-tk')), b = c.querySelector('b');
-      c.hidden = n < 0 || (far ? n < cut : n >= cut);
-      if (!c.hidden) vis++;
-      if (b) { b.textContent = Math.max(n, 0); c.classList.toggle('u', n <= 90); }
+  /* bandeau des echeances : le HTML porte chaque echeance une seule fois.
+     Ici : compte en jours, repartition entre les deux lignes (avant et apres la frontiere), copies pour la boucle, vitesse constante. */
+  all('.tk').forEach(function (tk) {
+    var tr = all('.tk-t', tk); if (!tr.length) return;
+    var near = null, far = null;
+    tr.forEach(function (t) { if (t.getAttribute('data-tkr') === '1') far = t; else near = t; });
+    var cut = +((near || far).getAttribute('data-tkc') || 548);
+    var items = all('.tk-i', tk).filter(function (c) { return c.getAttribute('aria-hidden') !== 'true'; });
+    all('.tk-i[aria-hidden="true"]', tk).forEach(function (c) { c.parentNode.removeChild(c); });
+    items.sort(function (x, y) { return utc(x.getAttribute('data-tk')) - utc(y.getAttribute('data-tk')); });
+    items.forEach(function (c) {
+      var n = days(c.getAttribute('data-tk')), bb = c.querySelector('b');
+      if (c.parentNode) c.parentNode.removeChild(c);
+      if (n < 0) return;
+      if (bb) { bb.textContent = n; c.classList.toggle('u', n <= 90); }
+      var dest = n >= cut ? (far || near) : (near || far);
+      c.hidden = false; dest.appendChild(c);
     });
-    var r = t.parentNode && t.parentNode.parentNode;
-    if (r && r.classList.contains('tk-r')) r.hidden = !vis;
-    var w = t.scrollWidth / 2, v = +(t.getAttribute('data-tkv') || 60);
-    if (w > 0) t.style.animationDuration = Math.max(12, w / v).toFixed(1) + 's';
+    tr.forEach(function (t) {
+      var kids = all('.tk-i', t), r = t.parentNode && t.parentNode.parentNode;
+      if (r && r.classList.contains('tk-r')) r.hidden = !kids.length;
+      if (!kids.length || RM) return;
+      kids.forEach(function (k) { var c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); t.appendChild(c); });
+      var w = t.scrollWidth / 2, v = +(t.getAttribute('data-tkv') || 60);
+      if (w > 0) t.style.animationDuration = Math.max(12, w / v).toFixed(1) + 's';
+    });
+    if (!RM) tk.classList.add('tk-on');
   });
 
   /* anneau et ligne du temps des fiches */
@@ -73,13 +87,16 @@
     var now = tl.querySelector('.ec-now'); if (now) now.hidden = !(p > 0 && p < 1);
   });
 
-  /* compteurs */
+  /* compteurs : le chiffre reel est dans le HTML. L'animation est reservee aux visiteurs :
+     un robot d'indexation garde le chiffre reel, et une minuterie retablit la valeur si l'animation ne tourne pas. */
+  var BOT = !!navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|fetch|scrap/i.test(navigator.userAgent || '');
   function countUp(el) {
-    if (RM || el.__cu) return; el.__cu = 1;
+    if (RM || BOT || el.__cu) return; el.__cu = 1;
     var to = parseInt(String(el.textContent).replace(/\D/g, ''), 10); if (!(to > 1)) return;
-    var t0 = 0, dur = 800 + Math.min(to * 3, 700);
-    function step(t) { if (!t0) t0 = t; var k = Math.min((t - t0) / dur, 1); k = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * k); if (k < 1) requestAnimationFrame(step); else el.textContent = to; }
-    el.textContent = 0; requestAnimationFrame(step);
+    var t0 = 0, dur = 800 + Math.min(to * 3, 700), done = false;
+    function end() { if (done) return; done = true; el.textContent = to; }
+    function step(t) { if (done) return; if (!t0) t0 = t; var k = Math.min((t - t0) / dur, 1); k = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * k); if (k < 1) requestAnimationFrame(step); else end(); }
+    el.textContent = 0; requestAnimationFrame(step); setTimeout(end, dur + 600);
   }
 
   /* apparition au defilement */
@@ -93,8 +110,9 @@
         e.target.classList.add('in');
       });
     }, { rootMargin: '0px 0px -7% 0px' });
-    all('.view > div > section').forEach(function (s, i, arr) {
-      if (s.previousElementSibling && s.previousElementSibling.tagName === 'HEADER') return; /* premier ecran : pas d'effet */
+    all('.view > div > section, .view > div > main > section').forEach(function (s, i, arr) {
+      var pv = s.previousElementSibling;
+      if ((pv && pv.tagName === 'HEADER') || (!pv && s.parentNode.tagName === 'MAIN')) return; /* premier ecran : pas d'effet */
       s.classList.add('rv'); io.observe(s);
     });
     all('.an, [data-cu]').forEach(function (x) { io.observe(x); });
