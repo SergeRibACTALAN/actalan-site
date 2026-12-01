@@ -194,3 +194,175 @@
     apply();
   });
 })();
+
+/* Formulaire de contact (fenêtre) : remplace le courriel des boutons « Parler à un associé ».
+   Les demandes partent vers le CRM d'Actalan (app.actalan.com), jamais vers un service tiers.
+   Sans JavaScript, ou si l'envoi échoue, le lien de courriel reste disponible. */
+(function () {
+  var MAIL = 'serge.ribeiro@actalan.com';
+  var API = 'https://app.actalan.com/api/public/demandes-site';
+  var lang = (document.documentElement.lang || 'fr').slice(0, 2);
+  if (lang !== 'en' && lang !== 'pt') lang = 'fr';
+  var T = {
+    fr: { titre: 'Écrire à un associé', intro: 'Un associé vous répond, en général sous deux jours ouvrés.', nom: 'Nom', societe: 'Société', email: 'Adresse électronique', tel: 'Téléphone (facultatif)', objet: 'Objet', message: 'Message', obj: { DIAGNOSTIC_FLASH: 'Diagnostic Flash LCB-FT', MISSION: 'Mission ou projet', CANDIDATURE: 'Candidature', AUTRE: 'Autre' }, consent: 'J’accepte qu’Actalan utilise ces informations pour me répondre. Elles ne sont ni cédées ni revendues et sont conservées au plus trois ans après notre dernier échange.', legal: 'Mentions légales', legalUrl: 'mentions-legales.html', envoyer: 'Envoyer', envoi: 'Envoi…', fermer: 'Fermer', merci: 'Merci, votre message est bien parti. Un associé vous répondra rapidement.', erreur: 'L’envoi n’a pas abouti.', erreurMail: 'Écrivez-nous directement à ', requis: 'Champ obligatoire', emailInvalide: 'Adresse électronique invalide', consentRequis: 'Cochez la case pour envoyer.', trop: 'Trop d’envois depuis cette connexion : réessayez dans un quart d’heure ou écrivez-nous directement à ', sujet: 'Sujet : ' },
+    en: { titre: 'Write to a partner', intro: 'A partner will reply, usually within two business days.', nom: 'Name', societe: 'Company', email: 'Email address', tel: 'Phone (optional)', objet: 'Subject', message: 'Message', obj: { DIAGNOSTIC_FLASH: 'AML/CFT Flash Diagnostic', MISSION: 'Assignment or project', CANDIDATURE: 'Job application', AUTRE: 'Other' }, consent: 'I agree that Actalan may use this information to reply to me. It is never sold or shared and is kept for at most three years after our last exchange.', legal: 'Legal notice', legalUrl: 'legal-notice.html', envoyer: 'Send', envoi: 'Sending…', fermer: 'Close', merci: 'Thank you, your message has been sent. A partner will reply shortly.', erreur: 'Your message could not be sent.', erreurMail: 'Please write to us directly at ', requis: 'Required field', emailInvalide: 'Invalid email address', consentRequis: 'Tick the box to send.', trop: 'Too many messages from this connection: try again in fifteen minutes or write to us directly at ', sujet: 'Topic: ' },
+    pt: { titre: 'Escrever a um sócio', intro: 'Um sócio responde-lhe, em geral em dois dias úteis.', nom: 'Nome', societe: 'Empresa', email: 'Endereço eletrónico', tel: 'Telefone (opcional)', objet: 'Assunto', message: 'Mensagem', obj: { DIAGNOSTIC_FLASH: 'Diagnóstico Flash BC/FT', MISSION: 'Missão ou projeto', CANDIDATURE: 'Candidatura', AUTRE: 'Outro' }, consent: 'Aceito que a Actalan utilize estas informações para me responder. Não são cedidas nem vendidas e são conservadas no máximo três anos após o nosso último contacto.', legal: 'Informação legal', legalUrl: 'informacao-legal.html', envoyer: 'Enviar', envoi: 'A enviar…', fermer: 'Fechar', merci: 'Obrigado, a sua mensagem foi enviada. Um sócio responderá em breve.', erreur: 'Não foi possível enviar a mensagem.', erreurMail: 'Escreva-nos diretamente para ', requis: 'Campo obrigatório', emailInvalide: 'Endereço eletrónico inválido', consentRequis: 'Assinale a caixa para enviar.', trop: 'Demasiados envios a partir desta ligação: tente de novo dentro de quinze minutos ou escreva-nos diretamente para ', sujet: 'Tema: ' }
+  }[lang];
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in attrs) { if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+
+  var dlg, form, retour, ouvertLe = 0, dernierLien = null;
+
+  function champ(nom, label, type, requis, extra) {
+    var id = 'ct-' + nom;
+    var input = type === 'textarea' ? el('textarea', { id: id, name: nom, rows: '5', maxlength: '4000' }) : el('input', { id: id, name: nom, type: type, maxlength: extra || '200' });
+    if (requis) input.setAttribute('required', '');
+    if (nom === 'email') input.setAttribute('autocomplete', 'email');
+    if (nom === 'nom') input.setAttribute('autocomplete', 'name');
+    if (nom === 'societe') input.setAttribute('autocomplete', 'organization');
+    if (nom === 'telephone') input.setAttribute('autocomplete', 'tel');
+    var err = el('span', { 'class': 'ct-err', id: id + '-err', 'aria-live': 'polite' });
+    input.setAttribute('aria-describedby', id + '-err');
+    return el('div', { 'class': 'ct-f' + (type === 'textarea' ? ' ct-wide' : '') }, [el('label', { 'for': id, text: label + (requis ? ' *' : '') }), input, err]);
+  }
+
+  function construire() {
+    var select = el('select', { id: 'ct-objet', name: 'objet' });
+    ['MISSION', 'DIAGNOSTIC_FLASH', 'CANDIDATURE', 'AUTRE'].forEach(function (v) { select.appendChild(el('option', { value: v, text: T.obj[v] })); });
+    var piege = el('div', { 'class': 'ct-piege', 'aria-hidden': 'true' }, [el('label', { 'for': 'ct-site', text: 'Site web' }), el('input', { id: 'ct-site', name: 'siteWeb', type: 'text', tabindex: '-1', autocomplete: 'off' })]);
+    var consent = el('input', { id: 'ct-consent', name: 'consentement', type: 'checkbox', required: '' });
+    form = el('form', { 'class': 'ct-form', novalidate: '' }, [
+      champ('nom', T.nom, 'text', true, '120'), champ('societe', T.societe, 'text', false, '160'),
+      champ('email', T.email, 'email', true), champ('telephone', T.tel, 'tel', false, '40'),
+      el('div', { 'class': 'ct-f ct-wide' }, [el('label', { 'for': 'ct-objet', text: T.objet }), select]),
+      champ('message', T.message, 'textarea', true), piege,
+      el('div', { 'class': 'ct-consent ct-wide' }, [consent, el('label', { 'for': 'ct-consent' }, [T.consent + ' ', el('a', { href: T.legalUrl, target: '_blank', rel: 'noopener', text: T.legal })])]),
+      el('p', { 'class': 'ct-statut ct-wide', role: 'status', 'aria-live': 'polite' }),
+      el('div', { 'class': 'ct-actions ct-wide' }, [el('button', { type: 'button', 'class': 'ct-btn ct-sec', 'data-ct-close': '', text: T.fermer }), el('button', { type: 'submit', 'class': 'ct-btn', text: T.envoyer })])
+    ]);
+    dlg = el('div', { 'class': 'ct-back', hidden: '' }, [
+      el('div', { 'class': 'ct-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ct-titre' }, [
+        el('div', { 'class': 'ct-head' }, [el('h2', { id: 'ct-titre', text: T.titre }), el('button', { type: 'button', 'class': 'ct-x', 'data-ct-close': '', 'aria-label': T.fermer, text: '×' })]),
+        el('p', { 'class': 'ct-intro', text: T.intro }), form
+      ])
+    ]);
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || (e.target.closest && e.target.closest('[data-ct-close]'))) fermer(); });
+    document.addEventListener('keydown', function (e) {
+      if (!dlg || dlg.hidden) return;
+      if (e.key === 'Escape') { fermer(); return; }
+      if (e.key !== 'Tab') return;
+      var f = dlg.querySelectorAll('input:not([tabindex="-1"]), select, textarea, button, a[href]');
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); }
+    });
+    form.addEventListener('submit', envoyer);
+    // Une erreur affichée disparaît dès que le champ est corrigé.
+    form.addEventListener('input', function (e) {
+      var n = e.target && e.target.name;
+      if (n) erreur(n, '');
+      if (n === 'consentement' && e.target.checked) form.querySelector('.ct-statut').textContent = '';
+    });
+    form.addEventListener('change', function (e) {
+      if (e.target && e.target.name === 'consentement' && e.target.checked) form.querySelector('.ct-statut').textContent = '';
+    });
+  }
+
+  function objetDepuis(sujet) {
+    if (/diagnostic/i.test(sujet)) return 'DIAGNOSTIC_FLASH';
+    if (/candidature/i.test(sujet) || /carrieres|careers|carreiras/.test(location.pathname)) return 'CANDIDATURE';
+    if (/projet|d[ée]monstrateur/i.test(sujet)) return 'MISSION';
+    return sujet && !/contact site/i.test(sujet) ? 'AUTRE' : 'MISSION';
+  }
+
+  function ouvrir(lien) {
+    if (!dlg) construire();
+    dernierLien = lien;
+    var sujet = '';
+    try { sujet = decodeURIComponent((lien.getAttribute('href').split('subject=')[1] || '').split('&')[0]); } catch (e) { sujet = ''; }
+    form.reset();
+    form.querySelector('.ct-statut').textContent = '';
+    form.querySelectorAll('.ct-err').forEach(function (x) { x.textContent = ''; });
+    form.querySelectorAll('.ct-f, .ct-consent, button[type=submit]').forEach(function (x) { x.hidden = false; });
+    form.querySelector('.ct-statut').classList.remove('ct-ok');
+    form.querySelector('button[type=submit]').disabled = false;
+    form.objet.value = objetDepuis(sujet);
+    var precis = sujet.match(/^Projet\s*:\s*(.+)$/i);
+    if (precis) form.message.value = T.sujet + precis[1] + '\n\n';
+    dlg.hidden = false;
+    document.documentElement.classList.add('ct-ouvert');
+    ouvertLe = Date.now();
+    retour = document.activeElement;
+    setTimeout(function () { form.nom.focus(); }, 30);
+  }
+
+  function fermer() {
+    if (!dlg || dlg.hidden) return;
+    dlg.hidden = true;
+    document.documentElement.classList.remove('ct-ouvert');
+    if (retour && retour.focus) retour.focus();
+  }
+
+  function erreur(nom, txt) { var e = document.getElementById('ct-' + nom + '-err'); if (e) e.textContent = txt; }
+
+  function lienMail() {
+    var a = el('a', { href: (dernierLien && dernierLien.getAttribute('href')) || 'mailto:' + MAIL, text: MAIL });
+    a.setAttribute('data-ct-direct', '');
+    return a;
+  }
+
+  function envoyer(e) {
+    e.preventDefault();
+    var ok = true, f = form;
+    form.querySelectorAll('.ct-err').forEach(function (x) { x.textContent = ''; });
+    ['nom', 'email', 'message'].forEach(function (n) { if (!f[n].value.trim()) { erreur(n, T.requis); ok = false; } });
+    if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { erreur('email', T.emailInvalide); ok = false; }
+    var statut = form.querySelector('.ct-statut');
+    statut.textContent = '';
+    if (!f.consentement.checked) { statut.textContent = T.consentRequis; ok = false; }
+    if (!ok) { var premier = form.querySelector('.ct-err:not(:empty)'); if (premier) premier.previousSibling.focus(); return; }
+    var bouton = form.querySelector('button[type=submit]');
+    bouton.disabled = true; bouton.textContent = T.envoi;
+    var corps = {
+      nom: f.nom.value.trim(), societe: f.societe.value.trim(), email: f.email.value.trim(), telephone: f.telephone.value.trim(),
+      objet: f.objet.value, message: f.message.value.trim(), consentement: true, page: location.href, langue: lang,
+      siteWeb: f.siteWeb.value, duree: Date.now() - ouvertLe
+    };
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+      .then(function (r) {
+        bouton.textContent = T.envoyer;
+        if (r.ok) {
+          form.querySelectorAll('.ct-f, .ct-consent').forEach(function (x) { x.hidden = true; });
+          bouton.hidden = true;
+          statut.textContent = T.merci;
+          statut.classList.add('ct-ok');
+          var fermerBtn = form.querySelector('.ct-actions [data-ct-close]');
+          if (fermerBtn) fermerBtn.focus();
+          return;
+        }
+        bouton.disabled = false;
+        statut.textContent = r.status === 429 ? T.trop : T.erreur + ' ' + T.erreurMail;
+        statut.appendChild(lienMail());
+      })
+      .catch(function () {
+        bouton.disabled = false; bouton.textContent = T.envoyer;
+        statut.textContent = T.erreur + ' ' + T.erreurMail;
+        statut.appendChild(lienMail());
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="mailto:' + MAIL + '"]');
+    // data-act : lien de courriel pré-rempli par un diagnostic (résultat dans le corps du courriel), laissé tel quel.
+    if (!a || a.hasAttribute('data-ct-direct') || a.hasAttribute('data-act')) return;
+    e.preventDefault();
+    ouvrir(a);
+  });
+})();

@@ -269,3 +269,35 @@ a[data-live]{background:#E3FBF1!important;border-color:#007550!important;color:#
 #menu button{appearance:none;border:1px solid #C9D3DE;background:#FFFFFF;border-radius:999px;width:46px;height:46px;font-size:24px;line-height:1;color:#0A1A2F;cursor:pointer}
 
 .skip{position:absolute;left:8px;top:-80px;z-index:3000;padding:12px 18px;border-radius:10px;background:#0A1A2F;color:#FFFFFF;font:600 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;transition:top .15s}.skip:focus{top:8px;outline:2px solid #05F1A2;outline-offset:2px}main:focus{outline:none}
+
+/* Formulaire de contact (fenêtre) */
+.ct-ouvert,.ct-ouvert body{overflow:hidden}
+.ct-back{position:fixed;inset:0;z-index:4000;background:rgba(10,26,47,.62);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.ct-back[hidden]{display:none}
+.ct-box{width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow:auto;background:#FFFFFF;border-radius:24px;box-sizing:border-box;padding:28px;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#0A1A2F;box-shadow:0 24px 60px rgba(10,26,47,.3)}
+.ct-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ct-head h2{margin:0;font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:30px;line-height:1.1}
+.ct-x{appearance:none;border:1px solid #C9D3DE;background:#FFFFFF;border-radius:999px;width:44px;height:44px;font-size:24px;line-height:1;color:#0A1A2F;cursor:pointer;flex:none}
+.ct-intro{margin:8px 0 18px;font-size:15px;color:#4F5D6C}
+.ct-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.ct-wide{grid-column:1/-1}
+.ct-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ct-f label{font-size:13.5px;font-weight:600}
+.ct-f input,.ct-f select,.ct-f textarea{font:inherit;font-size:16px;color:#0A1A2F;background:#FFFFFF;border:1px solid #C9D3DE;border-radius:12px;padding:11px 12px;min-height:46px;box-sizing:border-box;width:100%}
+.ct-f textarea{resize:vertical;min-height:120px}
+.ct-f input:focus,.ct-f select:focus,.ct-f textarea:focus{outline:2px solid #007550;outline-offset:1px;border-color:#007550}
+.ct-err{font-size:13px;color:#B42318;min-height:0}
+.ct-err:empty{display:none}
+.ct-piege{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.ct-consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#2B3A4B}
+.ct-consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#007550}
+.ct-consent a{text-decoration:underline}
+.ct-statut{margin:0;font-size:14.5px;color:#B42318}
+.ct-statut:empty{display:none}
+.ct-statut.ct-ok{color:#006647;font-size:16px;font-weight:600}
+.ct-statut a{text-decoration:underline;font-weight:600}
+.ct-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ct-btn{appearance:none;border:0;border-radius:12px;min-height:48px;padding:8px 22px;font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;background:#05F1A2;color:#0A1A2F;cursor:pointer}
+.ct-btn.ct-sec{background:#FFFFFF;border:1px solid #C9D3DE}
+.ct-btn:disabled{opacity:.6;cursor:wait}
+@media (max-width:600px){.ct-box{padding:20px 18px;border-radius:20px}.ct-form{grid-template-columns:1fr}.ct-head h2{font-size:26px}.ct-actions .ct-btn{flex:1}}
