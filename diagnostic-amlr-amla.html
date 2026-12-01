@@ -92,11 +92,95 @@
 </div>
 <script type="application/json" id="dg-data">{"v":"4.2","slug":"amlr-amla","court":"AMLR et AMLA","express":["L1","L2","L3","L4","L5","L6","L7"],"crit":"L2","repli":null,"critTxt":"Des données clients incomplètes fragilisent tout le dispositif de vigilance.","alertes":[],"concl":{"M":"Votre dispositif semble en mesure d’évoluer ; l’enjeu est la mise à jour des procédures.","S":"Les fondamentaux existent ; la donnée client ou les alertes freinent.","F":"Le règlement de juillet 2027 arrive sur un dispositif déjà en tension.","V":"Avant toute action, il faut établir les faits : réunissez les personnes qui détiennent les réponses."},"actions":null,"limites":"Ce diagnostic n’évalue ni l’efficacité réelle de votre détection ni votre conformité juridique.","missions":["Analyse d’écart AMLR","Remédiation KYC","Calibrage des scénarios","IA en sécurité financière","Préparation AMLA"],"filtre":[{"q":"Votre entité est-elle assujettie aux obligations de lutte contre le blanchiment et le financement du terrorisme ?","opts":[{"l":"Oui"},{"l":"Non","exit":"Ce diagnostic concerne les entités assujetties à la lutte contre le blanchiment."},{"l":"Je ne sais pas"}]},{"q":"Votre groupe est-il présent dans au moins six États membres ?","opts":[{"l":"Oui","set":"amla"},{"l":"Non"},{"l":"Je ne sais pas"}]}],"fiches":[{"href":"echeance-amlr.html","t":"Règlement européen anti-blanchiment (AMLR)"},{"href":"echeance-amla.html","t":"Supervision directe par l’AMLA"}],"dims":[{"t":"Procédures et analyse d’écart","items":[{"id":"q1","code":"L1","q":"Avez-vous mesuré l’écart entre vos procédures actuelles (fondées sur la transposition française) et le règlement ?","rev":"Écarts inconnus"},{"id":"q2","q":"La classification des risques de l’établissement (cartographie) est-elle à jour ?"},{"id":"q3","q":"Les procédures intègrent-elles les mesures de vigilance renforcée et simplifiée du règlement ?"},{"id":"q4","q":"Les normes techniques publiées par l’AMLA sont-elles analysées et traduites en exigences pour vos procédures et vos outils ?"},{"id":"q5","q":"Un plan de mise à jour des procédures avant juillet 2027 existe-t-il ?"}]},{"t":"Données clients","items":[{"id":"q6","code":"L2","q":"Vos données clients (identification, bénéficiaires effectifs) sont-elles complètes et à jour sur tout le stock ?","rev":"Remédiation KYC à lancer"},{"id":"q7","code":"L5","q":"Vos outils pilotent-ils la mise à jour périodique des dossiers clients selon le risque (au plus tous les ans pour les risques élevés, tous les cinq ans pour les autres) et le signalement des divergences sur les bénéficiaires effectifs ?","rev":"Dossiers clients périmés, signalements hors délai"},{"id":"q8","q":"Les bénéficiaires effectifs sont-ils identifiés et vérifiés selon une méthode documentée ?"},{"id":"q9","q":"Les données clients sont-elles cohérentes entre les systèmes (comptes, crédits, épargne) ?"},{"id":"q10","q":"Les dossiers incomplets sont-ils suivis avec une échéance de régularisation ?"}]},{"t":"Détection","items":[{"id":"q11","code":"L3","q":"Vos scénarios d’alerte couvrent-ils l’ensemble de vos produits, canaux et typologies de risque ?","rev":"Alertes inefficaces"},{"id":"q12","q":"Les scénarios sont-ils revus périodiquement au regard des typologies de risque ?"},{"id":"q13","q":"Le filtrage des sanctions et des personnes politiquement exposées est-il testé ?"},{"id":"q14","q":"Les seuils sont-ils justifiés par des analyses documentées ?"},{"id":"q15","q":"Mesurez-vous l’efficacité de vos scénarios de détection et les causes de faux positifs ou de défauts de détection ?"}]},{"t":"Traitement des alertes","items":[{"id":"q16","code":"L4","q":"Le traitement des alertes est-il tracé de bout en bout, jusqu’à la décision de déclarer ou non ?","rev":"Décisions non justifiables"},{"id":"q17","q":"Les délais de traitement des alertes sont-ils mesurés et tenus ?"},{"id":"q18","q":"Les analystes disposent-ils de toutes les informations dans un même outil ?"},{"id":"q19","q":"Les décisions de classement sans suite sont-elles motivées ?"},{"id":"q20","q":"Un contrôle de second niveau porte-t-il sur un échantillon de décisions ?"}]},{"t":"Données et modèles","items":[{"id":"q21","code":"L6","q":"La qualité des données alimentant la détection est-elle contrôlée ?","rev":"Détection aveugle"},{"id":"q22","q":"Les modèles de détection (règles ou IA) sont-ils documentés et validés ?"},{"id":"q23","q":"Les performances des modèles sont-elles suivies en production ?"},{"id":"q24","q":"Les modèles d’IA sont-ils explicables aux analystes et au superviseur ?"},{"id":"q25","q":"Les données externes utilisées (listes de sanctions, registres des bénéficiaires effectifs, listes de personnes politiquement exposées) sont-elles mises à jour et contrôlées ?"}]},{"t":"Gouvernance et supervision","items":[{"id":"q26","code":"L7","q":"Vos échanges avec votre superviseur national sur la lutte anti-blanchiment (questionnaires, contrôles, suites données) sont-ils suivis et documentés ?","rev":"Demandes du superviseur traitées dans l’urgence","alt":{"amla":"Votre groupe pouvant être retenu par l’AMLA, vous préparez-vous à une supervision européenne directe (données, interlocuteurs, organisation) ?"}},{"id":"q27","q":"Un membre de la direction est-il responsable du dispositif ?"},{"id":"q28","q":"Le contrôle interne et l’audit couvrent-ils le dispositif chaque année ?"},{"id":"q29","q":"Les effectifs de traitement sont-ils dimensionnés au volume d’alertes ?"},{"id":"q30","q":"La formation des collaborateurs exposés est-elle adaptée au règlement et tracée ?"}]}],"etiquette":null,"conclAlt":null,"repliTxt":null,"expertise":{"href":"donnees-ia.html","t":"Données et IA"}}</script>
 
+<section id="diagnostic-flash" style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(76px, 8.4vw, 120px) clamp(20px, 3.4vw, 48px) 0">
+<style>
+.df-l{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#007550}
+.df-h2{margin:0;font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.05;letter-spacing:-.022em;text-wrap:balance}
+.df-h3{margin:0;font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.15}
+.df-lead{margin:0;max-width:820px;font-size:19px;line-height:1.5;color:#2B3A4B}
+.df-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.df-card{border-radius:20px;border:1px solid #D5DCE4;background:#FFFFFF;box-sizing:border-box;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.df-card b{font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:23px;line-height:1.2}
+.df-card p{margin:0;font-size:15.5px;line-height:1.5;color:#2B3A4B}
+.df-card .q{margin-top:auto;padding-top:12px;border-top:1px solid #E3E8EE;font-size:15px;color:#006647;font-weight:600;line-height:1.45}
+.df-n{align-self:flex-start;padding:4px 11px;border-radius:999px;background:#0A1A2F;color:#FFFFFF;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.df-band{border-radius:28px;background:#F4F6F8;box-sizing:border-box;padding:clamp(22px,3.4vw,48px);display:flex;flex-direction:column;gap:22px}
+.df-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.df-step{border-radius:18px;background:#FFFFFF;border:1px solid #D5DCE4;box-sizing:border-box;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.df-step em{font-style:normal;align-self:flex-start;padding:4px 11px;border-radius:999px;background:#007550;color:#FFFFFF;font-size:12.5px;font-weight:600;letter-spacing:.06em}
+.df-step b{font-size:16.5px;font-weight:600;line-height:1.3}
+.df-step span{font-size:15px;line-height:1.45;color:#2B3A4B}
+.df-step small{margin-top:auto;font-size:13.5px;font-weight:600;color:#4F5D6C}
+.df-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.df-list li{border-radius:16px;background:#FFFFFF;border:1px solid #D5DCE4;padding:16px 20px;font-size:15.5px;line-height:1.5;color:#2B3A4B}
+.df-list li strong{display:block;color:#0A1A2F;font-size:16.5px;margin-bottom:4px}
+.df-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.df-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:8px 22px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-align:center;max-width:100%;background:#05F1A2;color:#0A1A2F}
+.df-sec{display:flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
+</style>
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 900px">
+<div class="df-l">Aller plus loin · Diagnostic Flash LCB-FT</div>
+<h2 class="df-h2">Mesurer sur vos données <span style="font-style: italic; color: #007550">ce que le questionnaire déclare.</span></h2>
+<p class="df-lead">Dix jours ouvrés, entièrement hors production : une mesure chiffrée de l’efficacité de vos scénarios de détection, de la qualité de vos données clients et de vos angles morts sous les seuils, avec une trajectoire vers l’application de l’AMLR le 10&nbsp;juillet&nbsp;2027.</p>
+</div>
+
+<div style="margin-top: 40px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="df-h3">Pourquoi agir avant juillet 2027</h3>
+<div class="df-grid">
+<div class="df-card"><b>Une échéance fixe</b><p>Le règlement s’applique directement le 10&nbsp;juillet&nbsp;2027. L’AMLA supervisera directement une partie des groupes à partir de 2028.</p></div>
+<div class="df-card"><b>Ne pas automatiser le bruit</b><p>Un outil d’IA posé sur des données clients incomplètes (revenus manquants, codes NAF anciens, bénéficiaires effectifs non rapprochés) ou sur des règles empilées ne réduit pas le bruit : il l’automatise.</p></div>
+<div class="df-card"><b>L’angle mort</b><p>Beaucoup de faux positifs occupent les analystes, sans prouver pour autant que les seuils ne laissent pas passer de vrais cas.</p></div>
+</div>
+</div>
+
+<div style="margin-top: 48px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="df-h3">Trois chantiers, sur un extrait pseudonymisé</h3>
+<div class="df-grid">
+<div class="df-card"><span class="df-n">1 · Données</span><b>Qualité des données clients et des flux</b><p>Profilage de vos extraits sur 12 à 24&nbsp;mois : complétude des revenus et chiffres d’affaires, validité des codes NAF, formats des téléphones et adresses, liens entre comptes et tiers, cohérence des bénéficiaires effectifs.</p><p class="q">Vos données permettent-elles à vos règles, ou à un futur modèle, de fonctionner sans exclusions silencieuses ?</p></div>
+<div class="df-card"><span class="df-n">2 · Règles</span><b>Audit des règles et simulation des seuils</b><p>Rejeu de votre catalogue de règles sur l’historique, mesure des recouvrements entre règles, simulation des seuils : volume d’alertes, charge en ETP, déclarations passées retrouvées.</p><p class="q">Quelles règles ne produisent rien, se recouvrent ou ne génèrent que du bruit ? Quelle charge libérer sans réduire la couverture ?</p></div>
+<div class="df-card"><span class="df-n">3 · Sous le seuil</span><b>Test sous le seuil (below-the-line)</b><p>Zones examinées juste sous les seuils, tirage aléatoire stratifié et reproductible (graine conservée, empreinte SHA-256), revue d’un échantillon avec vos analystes.</p><p class="q">Vos seuils laissent-ils passer des schémas calibrés juste en dessous : mules, fractionnement, cavalerie ?</p></div>
+</div>
+</div>
+
+<div class="df-band" style="margin-top: 48px">
+<h3 class="df-h3">Deux semaines, 1,5&nbsp;jour de charge pour vos équipes</h3>
+<div class="df-steps">
+<div class="df-step"><em>J1 – J2</em><b>Cadrage et extraction</b><span>Atelier de lancement d’une heure, script de pseudonymisation remis si vous le souhaitez, trois exports (transactions, données clients, historique des alertes et déclarations) et catalogue des règles.</span><small>Vos équipes : 0,5&nbsp;jour</small></div>
+<div class="df-step"><em>J3 – J5</em><b>Analyses</b><span>Qualité des données, rejeu des règles, recouvrements, courbes de simulation, préparation du tirage sous le seuil.</span><small>Vos équipes : aucune charge</small></div>
+<div class="df-step"><em>J6 – J8</em><b>Revue et arbitrages</b><span>Atelier de qualification de l’échantillon (2&nbsp;h avec un ou deux analystes seniors), consolidation des constats, chiffrage des gains.</span><small>Vos équipes : 0,5&nbsp;jour</small></div>
+<div class="df-step"><em>J9 – J10</em><b>Restitution</b><span>Remise du dossier et présentation d’1&nbsp;h&nbsp;30 aux directions Conformité, Risques, Audit et SI.</span><small>Vos équipes : 0,5&nbsp;jour</small></div>
+</div>
+</div>
+
+<div style="margin-top: 48px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="df-h3">Quatre livrables à J+10</h3>
+<ul class="df-list">
+<li><strong>Rapport de synthèse pour la direction</strong>15 à 20 pages : constats, bruit évitable chiffré en alertes et en ETP, priorités avant juillet 2027, recommandation d’architecture indépendante des éditeurs.</li>
+<li><strong>Matrice des règles</strong>Tableur : chaque scénario classé (performant, à recalibrer, redondant, sans effet), avec ses courbes de sensibilité.</li>
+<li><strong>Cartographie de la qualité des données</strong>Tableur : anomalies bloquantes par champ, avec leur impact sur les scénarios.</li>
+<li><strong>Dossier de preuve du test sous le seuil</strong>Protocole, graine du tirage, journal des décisions des analystes et empreinte SHA-256 : un dossier documenté pour l’audit interne et le superviseur.</li>
+</ul>
+</div>
+
+<div style="margin-top: 48px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="df-h3">Modalités</h3>
+<div class="df-grid">
+<div class="df-card"><b>Aucune intervention en production</b><p>Ni installation, ni accès au système central, ni perturbation des files d’alertes. Travail sur votre propre environnement ou sur extraits pseudonymisés.</p></div>
+<div class="df-card"><b>Indépendance</b><p>Actalan ne revend aucune licence d’éditeur de solutions LCB-FT : les recommandations (recalibrage, choix d’outil, remédiation des données) ne dépendent d’aucun partenariat.</p></div>
+<div class="df-card"><b>Forfait fixe</b><p>Sur devis, selon le nombre de règles auditées et le périmètre d’entités.</p></div>
+</div>
+<div class="df-cta" style="margin-top: 10px">
+<a class="df-btn" href="mailto:serge.ribeiro@actalan.com?subject=Diagnostic%20Flash%20LCB-FT">Demander un Diagnostic Flash <span aria-hidden="true" class="ar">→</span></a>
+<a class="df-sec" href="fincrime-lab.html">Voir la démarche sur le démonstrateur (données fictives)</a>
+</div>
+</div>
+</section>
+
 <section id="contact" style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(76px, 8.4vw, 120px) clamp(20px, 3.4vw, 48px) 0">
 <div style="position: relative; overflow: hidden; border-radius: 28px; background: #071323; color: #FFFFFF; box-sizing: border-box; padding: clamp(40px, 6.4vw, 104px) clamp(28px, 4vw, 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 36px">
 <img src="assets/img/tours_l.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; object-position: 50% 60%" width="1266" height="586" fetchpriority="high" decoding="async">
 <span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(7,19,35,0.90) 0%, rgba(7,19,35,0.74) 60%, rgba(7,19,35,0.62) 100%)"></span>
-<h2 style="position: relative; margin: 0; max-width: 900px; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(38px, 5.2vw, 78px); line-height: 1.02; letter-spacing: -0.026em; text-wrap: balance">Parlons de votre <span style="font-style: italic; color: #9BF8D9">chaîne comptable.</span></h2>
+<h2 style="position: relative; margin: 0; max-width: 900px; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(38px, 5.2vw, 78px); line-height: 1.02; letter-spacing: -0.026em; text-wrap: balance">Parlons de votre <span style="font-style: italic; color: #9BF8D9">dispositif LCB-FT.</span></h2>
 <a href="mailto:serge.ribeiro@actalan.com?subject=Contact%20site%20Actalan" style="position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 8px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; text-align: center; max-width: 100%; background: #05F1A2; color: #0A1A2F">Parler à un associé <span aria-hidden="true" class="ar">→</span></a>
 </div>
 </section>
