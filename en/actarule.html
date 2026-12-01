@@ -189,20 +189,43 @@
 </div><div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
 <div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Reverse-document the rules</span>
-<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">AI-assisted analysis and reverse documentation of an accounting interpreter’s rules, including faulty or draft rules.</span>
+<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">One Excel workbook per rule, with the possible entries and the T-accounts, computed without AI. Including faulty or draft rules.</span>
 </div>
 <div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Migrate the configuration</span>
-<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">From classic configuration to Model configuration: replay each rule and check that the new version produces the same entries.</span>
+<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Generate the test sets</span>
+<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">Sets of event reports built from the rules, to go through every accounting scheme.</span>
+</div>
+<div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Compare two versions</span>
+<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">The differences between two versions of the configuration, rule by rule, before a production release.</span>
+</div>
+<div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Split and recycle the files</span>
+<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">Event and entry files split field by field, to analyse a rejection, correct it and feed it back in.</span>
+</div>
+<div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Trace the data lineage</span>
+<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">Where each field comes from, from the event to the entry, with a CSV, Excel or OpenLineage export for your BCBS&nbsp;239 work.</span>
+</div>
+<div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Prepare the migration to Model</span>
+<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">From classic configuration to Model configuration: every rule in a table view, to prepare the switch.</span>
 </div>
 <div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Train the teams</span>
 <span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">Training paths in accounting interpretation and accounting schemes, with an assessment.</span>
 </div>
 <div style="border-radius: 20px; border: 1px solid #D5DCE4; box-sizing: border-box; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">Two versions</span>
-<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">Without AI, or with AI on Mistral. Both are hosted in France.</span>
+<span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.2">With or without AI</span>
+<span style="font-size: 16px; line-height: 1.5; color: #2B3A4B">Two versions: without AI, or with AI on Mistral. Both are hosted in France. What the AI writes is reviewed by a consultant.</span>
 </div>
+</div>
+<div style="margin-top: 20px; border-radius: 20px; background: #F3F5F8; box-sizing: border-box; padding: 24px 26px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start">
+<span style="flex: 1 1 100%; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #007550">Measured on a real engine</span>
+<span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 36px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">4 to 13&nbsp;s</span><span style="font-size: 15px; line-height: 1.4; color: #2B3A4B">for the reverse-documentation workbook of one rule</span></span>
+<span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 36px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">1.3&nbsp;s</span><span style="font-size: 15px; line-height: 1.4; color: #2B3A4B">for the lineage of 924 fields, i.e. 14,496 cases</span></span>
+<span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Newsreader, Georgia, 'Times New Roman', serif; font-size: 36px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">1&nbsp;min</span><span style="font-size: 15px; line-height: 1.4; color: #2B3A4B">for the express audit of a configuration file</span></span>
+<span style="flex: 1 1 100%; font-size: 13.5px; color: #4F5D6C">Measurements made by Actalan in November and December 2026.</span>
 </div>
 </section>
 
