@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinCrime Interactive Lab: AML/CFT demonstrator on fictitious data — Actalan</title>
+<meta name="description" content="Interactive demonstration on fictitious data: the limits of threshold rules, entity resolution and the network graph, an explained timeline, and a draft suspicious transaction report approved by an analyst.">
+<link rel="canonical" href="https://actalan.com/en/fincrime-lab.html">
+<link rel="alternate" hreflang="fr" href="https://actalan.com/fincrime-lab.html">
+<link rel="alternate" hreflang="en" href="https://actalan.com/en/fincrime-lab.html">
+<link rel="alternate" hreflang="pt" href="https://actalan.com/pt/fincrime-lab.html">
+<link rel="alternate" hreflang="x-default" href="https://actalan.com/fincrime-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Actalan">
+<meta property="og:title" content="FinCrime Interactive Lab: AML/CFT demonstrator on fictitious data — Actalan">
+<meta property="og:description" content="Interactive demonstration on fictitious data: the limits of threshold rules, entity resolution and the network graph, an explained timeline, and a draft suspicious transaction report approved by an analyst.">
+<meta property="og:url" content="https://actalan.com/en/fincrime-lab.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://actalan.com/assets/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://actalan.com/en/index.html"}, {"@type": "ListItem", "position": 2, "name": "AI for anti-money laundering", "item": "https://actalan.com/en/ai-financial-crime.html"}, {"@type": "ListItem", "position": 3, "name": "FinCrime Interactive Lab", "item": "https://actalan.com/en/fincrime-lab.html"}]}</script>
+<style>
+.fl {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --navy: #0B1A33;
+      --navy-soft: #1E3A5F;
+      --ink: #1A1A1A;
+      --muted: #526071;
+      --border: #E2E8F0;
+      --coral: #FF7F50;
+      --coral-dark: #D95326;
+      --coral-bg: #FFF5F0;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --indigo: #4F46E5;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(11, 26, 51, 0.06), 0 1px 2px rgba(11, 26, 51, 0.04);
+      --shadow-md: 0 6px 20px rgba(11, 26, 51, 0.08);
+    }
+.fl * { box-sizing: border-box; margin: 0; padding: 0; }
+.fl {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+.fl .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+.fl .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+.fl .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+.fl .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+.fl .brand-mark::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      background: var(--coral);
+      border-top-left-radius: 4px;
+    }
+.fl .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+.fl .brand-text p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+.fl .scenario-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+.fl .scenario-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+.fl .scenario-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow);
+    }
+.fl .scenario-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+.fl .stepper-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+.fl .stepper-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+.fl .step-tab {
+      border: none;
+      background: transparent;
+      padding: 13px 10px;
+      cursor: pointer;
+      text-align: left;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+.fl .step-tab:hover { background: #F8FAFC; }
+.fl .step-tab.active {
+      border-bottom-color: var(--coral);
+    }
+.fl .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+.fl .step-tab.active .step-num {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+.fl .step-meta strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy);
+    }
+.fl .step-meta span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+.fl .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+.fl .scenario-banner {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+.fl .banner-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+.fl .banner-pill {
+      background: rgba(255, 127, 80, 0.2);
+      border: 1px solid rgba(255, 127, 80, 0.5);
+      color: #FFAE8F;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+.fl .banner-title {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+.fl .banner-sub {
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+.fl .cta-btn {
+      background: var(--coral);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.18s ease;
+      white-space: nowrap;
+    }
+.fl .cta-btn:hover { filter: brightness(0.93); }
+.fl .grid-2 {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+.fl .grid-graph {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 18px;
+      align-items: start;
+    }
+.fl .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+.fl .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+.fl .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+.fl .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+.fl .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--muted);
+    }
+.fl .tag-danger { background: var(--danger-bg); color: var(--danger); }
+.fl .tag-success { background: var(--success-bg); color: var(--success); }
+.fl .tag-warn { background: var(--warn-bg); color: var(--warn); }
+.fl .tag-coral { background: var(--coral-bg); color: var(--coral-dark); }
+.fl .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+.fl .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+    }
+.fl .kpi-box.danger { border-color: #FECACA; background: var(--danger-bg); }
+.fl .kpi-box.warn { border-color: #FDE68A; background: var(--warn-bg); }
+.fl .kpi-box.success { border-color: #A7F3D0; background: var(--success-bg); }
+.fl .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+.fl .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+.fl .kpi-box.danger .kpi-val { color: var(--danger); }
+.fl .kpi-box.warn .kpi-val { color: #B45309; }
+.fl .kpi-box.success .kpi-val { color: var(--success); }
+.fl .kpi-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+.fl .slider-group {
+      margin-bottom: 16px;
+    }
+.fl .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+.fl .slider-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+.fl .slider-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--coral-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+.fl input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+.fl .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+.fl .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+.fl .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+.fl .btn:hover { background: var(--bg-subtle); }
+.fl .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+.fl .btn-primary:hover { background: var(--navy-soft); }
+.fl .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: var(--coral);
+    }
+.fl .btn-coral:hover { filter: brightness(0.94); }
+.fl .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+.fl .data-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--bg-canvas);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+.fl .data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+.fl .data-table tr:last-child td { border-bottom: none; }
+.fl .row-suspect { background: #FFF8F6; }
+.fl .row-alert { font-weight: 600; }
+.fl .graph-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+.fl .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+.fl .toggle-switch input {
+      accent-color: var(--coral);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+.fl .graph-stage {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      position: relative;
+      overflow: hidden;
+    }
+.fl .graph-svg {
+      width: 100%;
+      height: 440px;
+      display: block;
+    }
+.fl .graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+.fl .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+.fl .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+.fl .svg-node {
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+.fl .svg-node:hover circle, .fl .svg-node:hover rect {
+      stroke-width: 3px;
+    }
+.fl .svg-edge {
+      transition: opacity 0.3s ease, stroke-width 0.25s ease;
+    }
+.fl .pulse-ring {
+      animation: flPulse 1.5s infinite;
+      transform-origin: center;
+    }
+@keyframes flPulse {
+      0% { stroke-opacity: 0.9; stroke-width: 2; }
+      50% { stroke-opacity: 0.2; stroke-width: 6; }
+      100% { stroke-opacity: 0.9; stroke-width: 2; }
+    }
+.fl .xai-score-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+.fl .xai-big {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--coral);
+      line-height: 1;
+    }
+.fl .xai-bar-row {
+      margin-bottom: 13px;
+    }
+.fl .xai-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+.fl .xai-track {
+      height: 9px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+.fl .xai-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--coral);
+      transition: width 0.45s ease;
+    }
+.fl .xai-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+.fl .replay-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+.fl .replay-steps {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+.fl .replay-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+.fl .replay-pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+.fl .subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+.fl .subtab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+.fl .subtab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+.fl .ds-doc {
+      background: #FAFBFD;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+.fl .ds-doc p { margin-bottom: 12px; }
+.fl .ds-doc p:last-child { margin-bottom: 0; }
+.fl .cite-pill {
+      display: inline-block;
+      background: #EEF2FF;
+      color: var(--indigo);
+      border: 1px solid #C7D2FE;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin: 0 2px;
+    }
+.fl .cite-pill:hover, .fl .cite-pill.active {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: var(--coral);
+    }
+.fl .hitl-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      border: 1px solid #A7F3D0;
+    }
+.fl .hitl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+.fl .text-input {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+.fl .hash-box {
+      background: var(--navy);
+      color: #E2E8F0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      margin-top: 12px;
+    }
+.fl .hash-label {
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+.fl .verdict-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+.fl .verdict-btn.ok-active { background: var(--success); color: #FFFFFF; border-color: var(--success); }
+.fl .verdict-btn.fn-active { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+.fl .inspector-empty {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 14px;
+      background: var(--bg-canvas);
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+.fl .kv-list {
+      list-style: none;
+      font-size: 12.5px;
+    }
+.fl .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+.fl .kv-list li:last-child { border-bottom: none; }
+.fl .kv-list span { color: var(--muted); }
+.fl .kv-list strong { color: var(--navy); text-align: right; }
+.fl .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 26, 51, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+.fl .modal-backdrop.open { display: flex; }
+.fl .modal-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+.fl .hidden { display: none !important; }
+@media (max-width: 1020px) {.fl .grid-2, .fl .grid-graph, .fl .grid-equal { grid-template-columns: 1fr; }
+.fl .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+.fl .stepper-inner { grid-template-columns: repeat(2, 1fr); }
+
+    }
+@media (max-width: 600px) {.fl .kpi-strip { grid-template-columns: 1fr; }
+.fl .stepper-inner { grid-template-columns: 1fr; }
+
+    }
+
+  
+/* --- Theme Actalan et affichage telephone (ajouts du 01/12/2026) --- */
+.fl{--bg-canvas:#F4F6F8;--bg-surface:#FFFFFF;--bg-subtle:#EEF1F4;--navy:#0A1A2F;--navy-soft:#1E3A5F;--ink:#0A1A2F;--muted:#4F5D6C;--border:#D5DCE4;--coral:#007550;--coral-dark:#006647;--coral-bg:#E3FBF1;--success:#007550;--success-bg:#E3FBF1;--warn:#B45309;--warn-bg:#FFF7E8;--danger:#B42318;--danger-bg:#FDF1EF;--indigo:#1E4E8C;--radius:16px;--shadow:0 1px 2px rgba(10,26,47,0.06);--shadow-md:0 10px 28px rgba(10,26,47,0.12);
+  font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;min-height:0;background:#F4F6F8;border-radius:28px;overflow:hidden;-webkit-font-smoothing:antialiased}
+.fl .app-header{position:static;background:#FFFFFF;border-bottom:1px solid var(--border)}
+.fl .header-inner,.fl .stepper-inner,.fl .container{max-width:none}
+.fl .header-inner{padding:16px 20px}
+.fl .lab-label{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4F5D6C}
+.fl .sim-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#FFF7E8;border:1px solid #F3D9A8;color:#7A3E06;font-size:12.5px;font-weight:600}
+.fl .scenario-btn{font-size:13px;font-weight:600;border-radius:8px;padding:8px 14px;text-align:left}
+.fl .scenario-dot{background:#05F1A2;flex:none}
+.fl .scenario-btn.active .scenario-dot{background:#05F1A2}
+.fl .scenario-btn:not(.active) .scenario-dot{background:#9FB0C2}
+.fl .stepper-bar{border-bottom:1px solid var(--border)}
+.fl .step-tab{font:inherit;color:inherit}
+.fl .step-tab.active{border-bottom-color:#007550}
+.fl .step-tab:hover{background:#F4F6F8}
+.fl .step-num{font-weight:700}
+.fl .step-meta strong{font-weight:600}
+.fl .card{border-radius:16px;padding:18px 20px}
+.fl .card-title{font-size:13px;font-weight:600;letter-spacing:.1em}
+.fl .kpi-box{border-radius:14px}
+.fl .kpi-val{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.01em}
+.fl .kpi-box.danger{border-color:#F2C7C0}.fl .kpi-box.warn{border-color:#F3D9A8}.fl .kpi-box.success{border-color:#9FDCC3}
+.fl .slider-val{color:#006647}
+.fl input[type="range"]{accent-color:#007550}
+.fl .btn,.fl .cta-btn,.fl .subtab-btn,.fl .replay-pill,.fl .verdict-btn,.fl .scenario-btn{font-family:inherit}
+.fl .btn{border-radius:10px;min-height:40px;padding:8px 14px;font-size:13px;font-weight:600}
+.fl .btn-primary:hover{background:#13294A}
+.fl .btn-coral{background:#007550;border-color:#007550}
+.fl .btn-coral:hover{filter:none;background:#006647}
+.fl .scenario-banner{border-radius:16px;padding:16px 20px}
+.fl .banner-pill{background:rgba(5,241,162,.12);border-color:rgba(5,241,162,.5);color:#9BF8D9;font-weight:600}
+.fl .banner-title{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:22px;line-height:1.2}
+.fl .banner-sub{color:#D7DEE6;font-size:13.5px}
+.fl .cta-btn{background:#05F1A2;color:#0A1A2F;border-radius:12px;min-height:44px;padding:8px 18px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:normal;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.fl .cta-btn:hover{filter:none;background:#3DF5B8;text-decoration:none}
+.fl .tag{font-weight:600}
+.fl .tag-coral{background:#E6ECF2;color:#1E4E8C}
+.fl .row-suspect{background:#FBF6F5}
+.fl .toggle-switch input{accent-color:#007550}
+.fl .grid-2>*,.fl .grid-graph>*,.fl .grid-equal>*{min-width:0}
+.fl .graph-stage{background:#F4F6F8;overflow-x:auto}
+.fl .graph-svg{height:auto;aspect-ratio:760/440}
+.fl #panelDs{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.fl .xai-big{color:#05F1A2;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:34px}
+.fl .xai-fill{background:#007550}
+.fl .xai-note{font-size:11.5px;color:#B9C6D4;margin-top:4px}
+.fl .replay-pill{font-weight:600;min-height:34px}
+.fl .subtab-btn{font-weight:600;border-radius:10px;min-height:44px}
+.fl .cite-pill{background:#E6ECF2;color:#1E4E8C;border-color:#C9D3DE}
+.fl .cite-pill:hover,.fl .cite-pill.active{background:#0A1A2F;border-color:#0A1A2F;color:#FFFFFF}
+.fl .hitl-box{background:#E3FBF1;border-color:#9FDCC3}
+.fl .hash-label{color:#05F1A2}
+.fl .hash-box{color:#D7DEE6}
+.fl .verdict-btn{font-weight:600;min-height:32px}
+.fl .modal-backdrop{background:rgba(10,26,47,.6)}
+.fl .modal-card{border-radius:20px}
+.fl .modal-card p{font-size:15px;line-height:1.5;color:#2B3A4B;margin-bottom:12px}
+.fl .swipe-hint{display:none;font-size:12px;color:#4F5D6C;padding:6px 2px 0}
+@media (max-width:1020px){.fl #panelDs{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .fl{border-radius:20px;font-size:14px}
+  .fl .header-inner{padding:14px 12px;gap:10px}
+  .fl .scenario-switcher{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .fl .scenario-btn{font-size:12px;padding:8px;align-items:flex-start;line-height:1.3}
+  .fl .scenario-dot{margin-top:4px}
+  .fl .stepper-inner{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:0 6px}
+  .fl .step-tab{flex-direction:column;align-items:center;text-align:center;padding:10px 2px 8px;gap:5px}
+  .fl .step-meta strong{font-size:11.5px;line-height:1.25}
+  .fl .step-meta span{display:none}
+  .fl .container{padding:14px 12px 24px}
+  .fl .card{padding:14px}
+  .fl .card-header{flex-wrap:wrap}
+  .fl .scenario-banner{padding:14px}
+  .fl .banner-title{font-size:19px}
+  .fl .cta-btn{width:100%}
+  .fl .graph-svg{min-width:620px}
+  .fl .swipe-hint{display:block}
+  .fl .subtabs{display:grid;grid-template-columns:1fr 1fr}
+  .fl .subtab-btn{font-size:12.5px;padding:8px 10px}
+  .fl .kpi-val{font-size:26px}
+}
+@media (max-width:600px){.fl .kpi-strip{grid-template-columns:1fr 1fr}.fl .stepper-inner{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fl-intro p{margin:0}
+.fl .slider-val{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:700}
+.fl .tag{white-space:nowrap}
+.fl .hash-label{word-break:normal}
+@media (max-width:760px){.fl .chart-scroll{overflow-x:auto}.fl .chart-scroll svg{min-width:560px}.fl .hitl-row .text-input{flex:1 1 100%}.fl .card-header .tag{white-space:normal}.fl .btl-table thead{display:none}.fl .btl-table tr{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--border)}.fl .btl-table td{border:0;padding:0}.fl .btl-table td:nth-child(2),.fl .btl-table td:nth-child(4){grid-column:1/-1}.fl .btl-table td:nth-child(4){display:flex;gap:8px}.fl .btl-table .verdict-btn{flex:1;margin:0;min-height:40px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu-principal">Skip to content</a>
+<div class="view">
+<div style="font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0A1A2F; background: #FFFFFF; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow: hidden">
+
+<header style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; position: relative; padding: 30px clamp(20px, 3.4vw, 48px) 0; display: flex; align-items: center; justify-content: space-between; gap: 12px 12px; flex-wrap: wrap">
+<a href="../en/index.html" aria-label="Actalan, home" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0"><span class="only-s" data-burger role="button" tabindex="0" aria-label="Open menu" style="width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 12px; background: #EEF1F4; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span style="width: 18px; height: 2px; background: #0A1A2F; border-radius: 1px"></span><span style="width: 18px; height: 2px; background: #0A1A2F; border-radius: 1px"></span><span style="width: 18px; height: 2px; background: #0A1A2F; border-radius: 1px"></span></span><img src="../assets/img/logo_n.png" alt="Actalan" style="height: clamp(30px, 2.8vw, 36px); width: auto; display: block" width="900" height="371" decoding="async"></a>
+<nav aria-label="Main navigation" class="hide-s" style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(10,26,47,0.08), 0 10px 28px rgba(10,26,47,0.09); display: flex; align-items: center; justify-content: center; gap: 0 11px; flex-wrap: wrap; min-height: 56px; box-sizing: border-box; padding: 0 12px; font-size: 14px; font-weight: 500">
+<style>.og-l img{transition:opacity .2s}.og-l:hover img{opacity:.62}.dd{position:relative;display:flex;align-items:center}.dd-b{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;gap:6px}.dd-b:hover{text-decoration:underline}.dd-m{display:none;position:absolute;z-index:30;top:100%;left:-18px;padding-top:10px}.dd-m>div{background:#FFFFFF;border-radius:16px;box-shadow:0 1px 2px rgba(10,26,47,0.08),0 14px 34px rgba(10,26,47,0.16);padding:10px 18px;min-width:240px;display:flex;flex-direction:column}.dd:hover .dd-m,.dd:focus-within .dd-m,.dd.open .dd-m{display:block}.dd:hover .dd-c,.dd.open .dd-c{transform:rotate(180deg)}.dd-c{display:inline-block;transition:transform .2s}</style>
+<div class="dd"><button type="button" class="dd-b" aria-expanded="false" aria-haspopup="true" style="display: flex; align-items: center; min-height: 44px">Expertise <span class="dd-c" aria-hidden="true" style="font-size: 10px">▾</span></button>
+<div class="dd-m"><div>
+<a href="../en/accounting-interpretation.html" style="display: flex; align-items: center; min-height: 44px">Accounting interpretation</a>
+<a href="../en/core-banking.html" style="display: flex; align-items: center; min-height: 44px">Core banking</a>
+<a href="../en/data-ai.html" style="display: flex; align-items: center; min-height: 44px">Data and AI</a>
+<a href="../en/ai-financial-crime.html" style="display: flex; align-items: center; min-height: 44px">AI and financial crime</a>
+<a href="../en/actarule.html" style="display: flex; align-items: center; min-height: 44px">Actarule</a>
+<a href="../en/finance-advisory.html" style="display: flex; align-items: center; min-height: 44px">Finance Advisory</a>
+</div></div></div>
+<div class="dd"><button type="button" class="dd-b" aria-expanded="false" aria-haspopup="true" style="display: flex; align-items: center; min-height: 44px">Industries <span class="dd-c" aria-hidden="true" style="font-size: 10px">▾</span></button>
+<div class="dd-m"><div>
+<a href="../en/banking.html" style="display: flex; align-items: center; min-height: 44px">Banking</a>
+<a href="../en/specialised-finance.html" style="display: flex; align-items: center; min-height: 44px">Specialised finance</a>
+<a href="../en/private-banking.html" style="display: flex; align-items: center; min-height: 44px">Private banking and asset management</a>
+<a href="../en/insurance.html" style="display: flex; align-items: center; min-height: 44px">Insurance and social protection</a>
+<a href="../en/public-institutions.html" style="display: flex; align-items: center; min-height: 44px">Public financial institutions</a>
+</div></div></div>
+<a href="../en/case-studies.html" style="display: flex; align-items: center; min-height: 44px">Case studies</a>
+<a href="../en/regulatory-roadmap.html" style="display: flex; align-items: center; min-height: 44px">Regulatory roadmap</a>
+<a href="../en/perspectives.html" style="display: flex; align-items: center; min-height: 44px">Perspectives</a>
+<a href="../en/the-firm.html" style="display: flex; align-items: center; min-height: 44px">The firm</a>
+</nav>
+<div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(10,26,47,0.08), 0 10px 28px rgba(10,26,47,0.09); display: flex; align-items: center; gap: 0 14px; flex-wrap: wrap; min-height: 56px; box-sizing: border-box; padding: 0 8px 0 16px; font-size: 14.5px; font-weight: 500">
+<a href="../en/ognosys.html" class="og-l" style="display: flex; align-items: center; min-height: 44px"><img src="../assets/img/og_logo_h.png" alt="Ognosys" style="height: 20px; width: auto; display: block" width="636" height="160" decoding="async"></a>
+<nav aria-label="Language" style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #4F5D6C">
+<a href="../fincrime-lab.html" hreflang="fr" lang="fr" style="display: flex; align-items: center; min-height: 44px">FR</a>
+<a href="../en/fincrime-lab.html" hreflang="en" lang="en" aria-current="true" style="display: flex; align-items: center; min-height: 44px; color: #0A1A2F">EN</a>
+<a href="../pt/fincrime-lab.html" hreflang="pt" lang="pt" style="display: flex; align-items: center; min-height: 44px">PT</a>
+</nav>
+<a href="mailto:serge.ribeiro@actalan.com?subject=Contact%20site%20Actalan" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 8px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; text-align: center; max-width: 100%; background: #05F1A2; color: #0A1A2F; min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; white-space: nowrap">Talk to a partner</a>
+</div>
+<a href="https://ui.boondmanager.com/?customerCode=actalan" target="_blank" rel="noopener" class="hide-s" style="position: absolute; top: 6px; right: 48px; display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4F5D6C; white-space: nowrap"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4.2"></circle><path d="M3.5 21c1.2-4.4 4.6-6.6 8.5-6.6s7.3 2.2 8.5 6.6"></path></svg>Consultant portal <span aria-hidden="true">↗</span></a>
+</header>
+<main id="contenu-principal" tabindex="-1">
+
+<section class="fl-intro" style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: 56px clamp(20px, 3.4vw, 48px) 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<a href="ai-financial-crime.html" class="up" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4F5D6C"><span aria-hidden="true">←</span> AI and financial crime · Demonstrator</a>
+<h1 class="up" style="animation-delay: 0.12s; margin: 0; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.03; letter-spacing: -0.026em; text-wrap: balance">FinCrime Interactive Lab: <span style="font-style: italic; color: #007550">what thresholds miss.</span></h1>
+<p style="max-width: 760px; font-size: 19px; line-height: 1.5; color: #2B3A4B">Two money laundering cases, in four steps: the limits of threshold rules, entity resolution and the graph, the explained timeline, then the draft suspicious transaction report, validated by an analyst.</p>
+<div role="note" style="max-width: 760px; box-sizing: border-box; display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-radius: 16px; background: #FFF7E8; border: 1px solid #F3D9A8; color: #4A2A05; font-size: 15.5px; line-height: 1.5">
+<span aria-hidden="true" style="flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: #B45309"></span>
+<p><strong>Simulation on fictitious data.</strong> No model runs on this page: the scores, alerts and graphs are written in advance to illustrate the approach. The people, companies, addresses and numbers are made up.</p>
+</div>
+</section>
+
+<section aria-label="Demonstrator" style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: 36px clamp(12px, 3.4vw, 48px) 0">
+<div class="fl" id="lab">
+  <div class="app-header">
+    <div class="header-inner">
+      <div class="brand" style="flex-direction: column; align-items: flex-start; gap: 6px">
+        <span class="lab-label">Choose a scenario</span>
+        <span class="sim-pill">Simulation · fictitious data</span>
+      </div>
+
+      <div class="scenario-switcher" role="group" aria-label="Scenario selection">
+        <button class="scenario-btn active" id="btnScenRetail" type="button">
+          <span class="scenario-dot"></span>
+          <span>Retail banking · Operation Funnel (84&nbsp;k€)</span>
+        </button>
+        <button class="scenario-btn" id="btnScenFactor" type="button">
+          <span class="scenario-dot"></span>
+          <span>Factoring and leasing · Zelvio kiting scheme (310&nbsp;k€)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="stepper-bar" id="flSteps" aria-label="Demonstration steps">
+    <div class="stepper-inner">
+      <button class="step-tab active" data-step="1" type="button">
+        <span class="step-num">1</span>
+        <span class="step-meta">
+          <strong>The rules</strong>
+          <span>Fixed thresholds and false positives</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="2" type="button">
+        <span class="step-num">2</span>
+        <span class="step-meta">
+          <strong>The graph</strong>
+          <span>Entity resolution, filter</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="3" type="button">
+        <span class="step-num">3</span>
+        <span class="step-meta">
+          <strong>The timeline</strong>
+          <span>Replay and explained score</span>
+        </span>
+      </button>
+      <button class="step-tab" data-step="4" type="button">
+        <span class="step-num">4</span>
+        <span class="step-meta">
+          <strong>The report</strong>
+          <span>Human validation, below-the-line test</span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="scenario-banner">
+      <div class="banner-left">
+        <span class="banner-pill" id="bannerTag">Active scenario</span>
+        <div>
+          <div class="banner-title" id="bannerTitle"></div>
+          <div class="banner-sub" id="bannerSub"></div>
+        </div>
+      </div>
+      <button class="cta-btn" id="openDiagModal" type="button">
+        What about your own rules? →
+      </button>
+    </div>
+
+    <!-- Étape 1 : simulation des seuils -->
+    <section id="step1" class="step-view">
+      <div class="kpi-strip" id="step1Kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tuning the threshold rules</h2>
+            <span class="tag">Rules engine</span>
+          </div>
+          <div id="slidersContainer"></div>
+          <div class="preset-row">
+            <button class="btn" id="presetCurrent" type="button">Bank’s current thresholds</button>
+            <button class="btn" id="presetAggressive" type="button">Lower them to catch everything</button>
+            <button class="btn btn-coral" id="goStep2Btn" type="button">Go to the graph →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">False positives or network detected: the trade-off</h2>
+            <span class="tag tag-coral" id="tradeoffStatus">No workable setting</span>
+          </div>
+          <div class="chart-scroll" style="margin-bottom:14px;"><svg id="tradeoffSvg" viewBox="0 0 640 210" style="width:100%; height:auto; aspect-ratio:640/210; display:block;" role="img" aria-label="Curve of false positives against network coverage"></svg></div>
+
+          <div class="card-header" style="margin-top:8px;">
+            <h2 class="card-title">Key transactions in the scenario</h2>
+            <span class="tag" id="txSampleTag">Base: 500&nbsp;transactions</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Entity or account</th>
+                  <th>Transaction</th>
+                  <th>Amount</th>
+                  <th>Rule outcome</th>
+                </tr>
+              </thead>
+              <tbody id="step1TableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 2 : résolution d'entités et graphe -->
+    <section id="step2" class="step-view hidden">
+      <div class="grid-graph">
+        <div class="card" style="padding:14px 16px;">
+          <div class="graph-toolbar">
+            <div>
+              <strong style="font-size:14px; color:var(--navy);">The network after entity resolution (phone, device, beneficial owners)</strong>
+              <div style="font-size:12.5px; color:var(--muted);">Tap a node to see its attributes and hidden links.</div>
+            </div>
+            <label class="toggle-switch" title="Shows the effect of a domiciliation address shared by hundreds of companies">
+              <input type="checkbox" id="superNodeToggle" checked />
+              <span>Domiciliation address filter</span>
+            </label>
+          </div>
+
+          <div class="graph-stage">
+            <svg id="graphSvgStep2" class="graph-svg" viewBox="0 0 760 440" role="img" aria-label="Network graph"></svg>
+          </div>
+          <div class="swipe-hint">Swipe the graph to the left to see all of it.</div>
+          <div class="graph-legend" id="graphLegend"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Entity record</h2>
+            <span class="tag tag-success" id="superNodeBadge">Noise filtered</span>
+          </div>
+          <div id="entityInspector"></div>
+
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <div style="font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:6px;">
+              Effect of the shared address filter
+            </div>
+            <p id="superNodeExplain" style="font-size:12.5px; color:var(--muted); margin-bottom:12px;"></p>
+            <button class="btn btn-primary" id="goStep3Btn" type="button" style="width:100%; justify-content:center;">
+              Replay the timeline →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 3 : chronologie et explicabilité -->
+    <section id="step3" class="step-view hidden">
+      <div class="grid-graph">
+        <div class="card" style="padding:14px 16px;">
+          <div class="replay-controls">
+            <button class="btn btn-coral" id="replayPlayBtn" type="button">▶ Replay the sequence</button>
+            <div class="replay-steps" id="replayStepButtons"></div>
+          </div>
+          <div id="replayCaption" style="font-size:13px; font-weight:600; color:var(--navy); margin-bottom:10px; padding:8px 12px; background:#E6ECF2; border-radius:8px;"></div>
+          <div class="graph-stage">
+            <svg id="graphSvgStep3" class="graph-svg" viewBox="0 0 760 440" role="img" aria-label="Network timeline"></svg>
+          </div>
+          <div class="swipe-hint">Swipe the graph to the left to see all of it.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Why this alert</h2>
+            <span class="tag tag-coral">Explained factors</span>
+          </div>
+
+          <div class="xai-score-head">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#B9C6D4;">Network score</div>
+              <div style="font-size:13px; font-weight:600; margin-top:2px;" id="xaiAlertCount">1 single network alert</div>
+              <div class="xai-note">Illustrative score, written in advance</div>
+            </div>
+            <div class="xai-big" id="xaiScoreVal">0.94</div>
+          </div>
+
+          <div id="xaiBarsContainer"></div>
+
+          <div style="margin-top:14px; padding:10px 12px; background:var(--bg-canvas); border-radius:8px; border:1px solid var(--border); font-size:12.5px; color:var(--muted);">
+            <strong style="color:var(--navy);">Principle:</strong> each factor shown is factual, traceable to the source data and verifiable by the analyst.
+          </div>
+
+          <button class="btn btn-primary" id="goStep4Btn" type="button" style="width:100%; justify-content:center; margin-top:14px;">
+            See the draft report →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 4 : déclaration sourcée et test sous le seuil -->
+    <section id="step4" class="step-view hidden">
+      <div class="subtabs">
+        <button class="subtab-btn active" id="subtabDs" type="button">1. Draft suspicious transaction report</button>
+        <button class="subtab-btn" id="subtabBtl" type="button">2. Below-the-line test</button>
+      </div>
+
+      <div id="panelDs" class="grid-graph">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Timeline of facts, assisted drafting</h2>
+            <span class="tag tag-success">Sources cited</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
+            Tap or hover over a citation to highlight the matching entities and documents on the graph.
+          </p>
+          <div class="ds-doc" id="dsDraftContainer"></div>
+
+          <div class="hitl-box">
+            <strong style="font-size:13px; color:var(--success);">Human validation required</strong>
+            <div style="font-size:12.5px; color:#006647; margin-top:2px;">
+              The tool formats the sourced facts but never qualifies the suspicion on its own. A named analyst validates before any report is sent to Tracfin, the French financial intelligence unit.
+            </div>
+            <div class="hitl-row">
+              <input type="text" class="text-input" id="analystNameInput" placeholder="Analyst’s name" value="Analyst (demonstration)" style="flex:1; min-width:0;" aria-label="Analyst’s name" />
+              <button class="btn btn-primary" id="validateDsBtn" type="button">Validate and timestamp</button>
+              <button class="btn" id="copyDsBtn" type="button">Copy the text</button>
+            </div>
+            <div id="dsValidationStamp" style="font-size:12.5px; color:var(--navy); font-weight:700; margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px 16px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h2 class="card-title">Traceability on the graph</h2>
+            <span class="tag" id="citeFocusTag">All evidence</span>
+          </div>
+          <div class="graph-stage">
+            <svg id="graphSvgStep4" class="graph-svg" viewBox="0 0 760 440" role="img" aria-label="Evidence graph"></svg>
+          </div>
+          <div class="swipe-hint">Swipe the graph to the left to see all of it.</div>
+          <div id="citeDetailBox" style="margin-top:10px; font-size:12.5px; color:var(--muted); background:var(--bg-canvas); padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
+            Tap or hover over a citation in the text to isolate the supporting document and the related nodes.
+          </div>
+        </div>
+      </div>
+
+      <div id="panelBtl" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Test parameters</h2>
+              <span class="tag">Reproducible</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
+              Random draw of transactions just below the alert threshold, to check by sampling that no false negative slips through.
+            </p>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span class="slider-label">Zone examined below the threshold</span>
+                <span class="slider-val" id="btlZoneVal">−25%</span>
+              </div>
+              <input type="range" id="btlZoneSlider" min="10" max="40" step="5" value="25" aria-label="Zone examined below the threshold" />
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <label for="btlSeedInput" style="display:block; font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:5px;">
+                Seed of the draw (so it can be repeated identically)
+              </label>
+              <div style="display:flex; gap:8px;">
+                <input type="number" id="btlSeedInput" class="text-input" value="20261201" style="flex:1; min-width:0; font-family:monospace;" />
+                <button class="btn btn-primary" id="btlGenerateBtn" type="button">Draw the sample</button>
+              </div>
+            </div>
+
+            <div class="kpi-box" style="margin-bottom:12px;">
+              <div class="kpi-label">Review summary</div>
+              <div class="kpi-val" id="btlRateVal" style="font-size:19px;">0 / 6 cases reviewed</div>
+              <div class="kpi-hint" id="btlRateHint">Qualify the sampled cases to seal the audit evidence.</div>
+            </div>
+
+            <div class="hash-box">
+              <div class="hash-label">SHA-256 fingerprint of the draw and decisions (calculated on the page)</div>
+              <div id="btlSha256Output">Calculating…</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Sample drawn below the threshold</h2>
+              <span class="tag tag-warn">Analyst review</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table btl-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Profile and transaction</th>
+                    <th>Gap to threshold</th>
+                    <th>Analyst’s decision</th>
+                  </tr>
+                </thead>
+                <tbody id="btlTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="diagModal" role="dialog" aria-modal="true" aria-labelledby="diagTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 class="card-title" id="diagTitle">What about your own rules?</h2>
+        <button class="btn" id="closeDiagModal" type="button" style="padding:4px 12px;" aria-label="Close">✕</button>
+      </div>
+      <p>This demonstrator relies on fictitious data and results written in advance.</p>
+      <p>To look at your own detection rules, alerts and data, write to us: a partner will reply.</p>
+      <p><a href="../diagnostic-amlr-amla.html#diagnostic-flash" style="color:#006647; font-weight:600; text-decoration:underline; text-underline-offset:4px;">Discover the AML/CFT Flash Diagnostic: 10 days, outside production (in French)</a></p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:6px;">
+        <button class="btn" id="closeDiagModal2" type="button">Close</button>
+        <a class="cta-btn" href="mailto:serge.ribeiro@actalan.com?subject=D%C3%A9monstrateur%20LCB-FT" style="text-decoration:none;">Write to a partner →</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 7vw, 104px) clamp(20px, 3.4vw, 48px) 0">
+<div style="border-radius: 28px; background: #0A1A2F; color: #FFFFFF; box-sizing: border-box; padding: clamp(36px, 5vw, 80px) clamp(24px, 4vw, 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<h2 style="margin: 0; max-width: 900px; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -0.024em; text-wrap: balance">What about <span style="font-style: italic; color: #9BF8D9">your own rules?</span></h2>
+<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.5; color: #D7DEE6">This page is a simulation. To look at your detection rules, alerts and data, let’s talk.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="mailto:serge.ribeiro@actalan.com?subject=D%C3%A9monstrateur%20LCB-FT" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 8px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; text-align: center; max-width: 100%; background: #05F1A2; color: #0A1A2F">Write to a partner <span aria-hidden="true" class="ar">→</span></a>
+<a href="../diagnostic-amlr-amla.html#diagnostic-flash" style="display: flex; align-items: center; min-height: 44px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px">The 10-day Flash Diagnostic (in French)</a>
+</div>
+</div>
+</section>
+
+<script>
+    // =========================================================================
+    // 1. PURE-JS SHA-256 (FIPS 180-4) — Works on file://, http://, and https://
+    // =========================================================================
+    function sha256Hex(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      const lengthProperty = "length";
+      let i, j;
+      let result = "";
+      const words = [];
+      const asciiBitLength = ascii[lengthProperty] * 8;
+
+      let hash = (sha256Hex.h = sha256Hex.h || []);
+      const k = (sha256Hex.k = sha256Hex.k || []);
+      let primeCounter = k[lengthProperty];
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += "\x80";
+      while ((ascii[lengthProperty] % 64) - 56) ascii += "\x00";
+      for (i = 0; i < ascii[lengthProperty]; i++) {
+        j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+      words[words[lengthProperty]] = asciiBitLength;
+
+      const h = hash.slice(0, 8);
+      for (j = 0; j < words[lengthProperty]; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = h.slice(0);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = h[0], e = h[4];
+          const temp1 =
+            h[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & h[5]) ^ (~e & h[6])) +
+            k[i] +
+            (w[i] = i < 16
+              ? w[i]
+              : (w[i - 16] +
+                  (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                  w[i - 7] +
+                  (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h.unshift((temp1 + temp2) | 0);
+          h[4] = (h[4] + temp1) | 0;
+          h.pop();
+        }
+        for (i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+      }
+
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          result += (b < 16 ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // =========================================================================
+    // 2. SCENARIO DATA DEFINITIONS (Retail + Factoring/Leasing)
+    // =========================================================================
+    const SCENARIOS = {
+      retail: {
+        id: "retail",
+        tag: "Retail banking and payments",
+        title: "Operation Funnel — 84,000 € laundered in 72 hours",
+        sub: "6 recent mule accounts (M1 to M6) and 2 young relay companies (P1, P2), then an exit to a European crypto platform. No single-transaction threshold exceeded.",
+        networkAmount: "84,000 €",
+        sliders: [
+          { id: "s1", label: "Threshold per transfer (individual)", unit: " €", min: 2000, max: 20000, step: 500, def: 10000, agg: 6500 },
+          { id: "s2", label: "30-day inflows / monthly income (individual)", unit: " times", min: 2, max: 18, step: 1, def: 15, agg: 10 },
+          { id: "s3", label: "Rapid outflow of more than 80% within 48 h (business)", unit: " €", min: 15000, max: 70000, step: 2500, def: 50000, agg: 35000 }
+        ],
+        sampleOps: [
+          { entity: "M1 · Student, 25-day-old account", op: "2 incoming transfers of 7,000 €, then 13,300 € sent out within 4 h", amount: "14,000 €", unitAmt: 7000, ratio: 14, proOut: 0, suspect: true },
+          { entity: "M4 · Student, 38-day-old account", op: "2 incoming transfers of 7,000 €, then 13,300 € sent out within 4 h", amount: "14,000 €", unitAmt: 7000, ratio: 14.7, proOut: 0, suspect: true },
+          { entity: "P1 · SARL Talmivex Trade (92 days)", op: "39,900 € received from M1 to M3, then 39,500 € to a crypto platform (Lithuania)", amount: "39,500 €", unitAmt: 39500, ratio: 0, proOut: 39900, suspect: true },
+          { entity: "P2 · Talmivex-Trading SASU (88 days)", op: "39,900 € received from M4 to M6, then 39,500 € to a crypto platform (Lithuania)", amount: "39,500 €", unitAmt: 39500, ratio: 0, proOut: 39900, suspect: true },
+          { entity: "C-409 · Inheritance client (6 years)", op: "Transfer from a notary’s office → Livret A savings account", amount: "14,500 €", unitAmt: 14500, ratio: 6.6, proOut: 0, suspect: false },
+          { entity: "C-812 · Côte d’Azur bakery", op: "August summer takings (consistent with comparable shops)", amount: "11,800 €", unitAmt: 3100, ratio: 0, proOut: 0, suspect: false }
+        ],
+        evalRule: (vals, op) => {
+          const hitS1 = op.ratio > 0 && op.unitAmt >= vals.s1;
+          const hitS2 = op.ratio > 0 && op.ratio >= vals.s2;
+          const hitS3 = op.proOut > 0 && op.proOut >= vals.s3;
+          return hitS1 || hitS2 || hitS3;
+        },
+        computeMacroMetrics: (vals) => {
+          // Synthetic realistic curve over 500 retail accounts/tx batch
+          const fpFromS1 = Math.round(Math.max(4, Math.pow((21000 - vals.s1) / 2100, 2.25) * 4.2));
+          const fpFromS2 = Math.round(Math.max(3, Math.pow((19 - vals.s2) / 3.2, 2.0) * 5.5));
+          const fpFromS3 = Math.round(Math.max(2, Math.pow((75000 - vals.s3) / 12000, 1.8) * 3.0));
+          const fpCount = fpFromS1 + fpFromS2 + fpFromS3;
+
+          let capturedNodes = 0;
+          if (vals.s1 <= 7000 || vals.s2 <= 14) capturedNodes += 6;
+          if (vals.s3 <= 39900) capturedNodes += 2;
+          const capturePct = Math.round((capturedNodes / 8) * 100);
+          const totalAlerts = fpCount + capturedNodes;
+          const fpRate = totalAlerts === 0 ? 0 : Math.round((fpCount / totalAlerts) * 1000) / 10;
+          const etpLoad = Math.round((totalAlerts / 45) * 10) / 10;
+          return { fpCount, capturedNodes, capturePct, totalAlerts, fpRate, etpLoad };
+        },
+        graph: {
+          legend: [
+            { label: "Mule account (individual, recent account)", color: "#1E4E8C" },
+            { label: "Relay company", color: "#0A1A2F" },
+            { label: "Shared technical identifier", color: "#007550" },
+            { label: "Exit to a crypto platform (EU)", color: "#B42318" },
+            { label: "Shared domiciliation address (noise)", color: "#9FB0C2" }
+          ],
+          nodes: [
+            { id: "M1", label: "M1", sub: "14 k€ · 25 d", x: 110, y: 65, type: "mule", stage: 1, attrs: { "Account holder": "Fictitious person, student", "Account age": "25 days", "Declared income": "1,000 €/month", "72 h flows": "+14,000 € → -13,300 € (4 h)", "Pass-through rate": "95.0% (5% commission)", "Hidden signal": "Device DEV-9981" } },
+            { id: "M2", label: "M2", sub: "14 k€ · 31 d", x: 110, y: 135, type: "mule", stage: 1, attrs: { "Account holder": "Fictitious person, student", "Account age": "31 days", "Declared income": "0 € (missing from KYC)", "72 h flows": "+14,000 € → -13,300 € (3 h)", "Pass-through rate": "95.0%", "Hidden signal": "Device DEV-9981" } },
+            { id: "M3", label: "M3", sub: "14 k€ · 22 d", x: 110, y: 205, type: "mule", stage: 1, attrs: { "Account holder": "Fictitious person, temporary worker", "Account age": "22 days", "Declared income": "1,100 €/month", "72 h flows": "+14,000 € → -13,300 € (5 h)", "Pass-through rate": "95.0%", "Hidden signal": "Device DEV-9981" } },
+            { id: "M4", label: "M4", sub: "14 k€ · 38 d", x: 110, y: 280, type: "mule", stage: 1, attrs: { "Account holder": "Fictitious person, student", "Account age": "38 days", "Declared income": "950 €/month", "72 h flows": "+14,000 € → -13,300 € (4 h)", "Hidden signal": "IP 203.0.113.8 (2:15 am)" } },
+            { id: "M5", label: "M5", sub: "14 k€ · 29 d", x: 110, y: 345, type: "mule", stage: 1, attrs: { "Account holder": "Fictitious person, student", "Account age": "29 days", "Declared income": "1,200 €/month", "72 h flows": "+14,000 € → -13,300 € (3 h)", "Hidden signal": "IP 203.0.113.8 (2:18 am)" } },
+            { id: "M6", label: "M6", sub: "14 k€ · 35 d", x: 110, y: 405, type: "mule", stage: 1, attrs: { "Account holder": "Fictitious person, temporary worker", "Account age": "35 days", "Declared income": "1,050 €/month", "72 h flows": "+14,000 € → -13,300 € (5 h)", "Hidden signal": "IP 203.0.113.8 (2:21 am)" } },
+
+            { id: "DEV", label: "DEV-9981", sub: "Device", x: 255, y: 135, type: "tech", stage: 2, attrs: { "Entity type": "Unique mobile identifier", "Linked accounts": "M1, M2, M3 (3 separate holders)", "Link confidence": "Deterministic (100%)", "Criticality": "High — common control" } },
+            { id: "IP", label: "IP .113.8", sub: "2:15 to 2:21 am", x: 255, y: 345, type: "tech", stage: 2, attrs: { "Entity type": "Residential IP address, night-time", "Linked accounts": "M4, M5, M6 within 6 minutes", "Link confidence": "Deterministic, timestamped", "Criticality": "High — synchronised orchestration" } },
+
+            { id: "P1", label: "P1", sub: "39.9 k€ · 92 d", x: 440, y: 145, type: "pro", stage: 3, attrs: { "Company name": "SARL Talmivex Trade", "Manager": "Fictitious manager, aged 27", "NAF code (French activity code)": "9999Z (invalid code, KYC anomaly)", "Normalised phone": "+336••••4412 (E.164)", "Domiciliation": "Business centre, Paris 8th (shared)" } },
+            { id: "P2", label: "P2", sub: "39.9 k€ · 88 d", x: 440, y: 315, type: "pro", stage: 3, attrs: { "Company name": "Talmivex-Trading SASU", "Manager": "Fictitious manager, aged 29", "NAF code (French activity code)": "46.90Z (wholesale trade)", "Normalised phone": "+336••••4412 (entered as 06.••.••.44.12)", "Domiciliation": "Business centre, Paris 8th (shared)" } },
+            { id: "TEL", label: "+336..12", sub: "Phone E.164", x: 440, y: 230, type: "tech", stage: 3, attrs: { "Entity type": "Backup phone (two-factor authentication)", "Raw format P1": "+33 6 •• •• 44 12", "Raw format P2": "06.••.••.44.12", "Method": "E.164 normalisation and fuzzy name matching (0.86)" } },
+            { id: "PSCA", label: "Crypto", sub: "EU · 79,000 €", x: 660, y: 230, type: "exit", stage: 4, attrs: { "Destination": "Regulated crypto platform (Lithuania)", "Inflows": "2 × 39,500 € within 12 hours", "List status": "Country not on the FATF blacklist", "Risk": "Rapid integration into digital assets" } },
+            { id: "DOM", label: "Dom.", sub: "Paris 8th · domiciliation", x: 565, y: 60, type: "hub", stage: 2, superHub: true, attrs: { "Address": "Fictitious address, Paris 8th", "Linked companies": "240 domiciled companies", "Filter status": "Ignored when the filter is on", "Risk": "Massive over-linking without a filter" } }
+          ],
+          edges: [
+            { from: "M1", to: "DEV", kind: "tech", stage: 2 },
+            { from: "M2", to: "DEV", kind: "tech", stage: 2 },
+            { from: "M3", to: "DEV", kind: "tech", stage: 2 },
+            { from: "M4", to: "IP", kind: "tech", stage: 2 },
+            { from: "M5", to: "IP", kind: "tech", stage: 2 },
+            { from: "M6", to: "IP", kind: "tech", stage: 2 },
+            { from: "M1", to: "P1", kind: "flow", label: "13.3 k€", stage: 3 },
+            { from: "M2", to: "P1", kind: "flow", label: "13.3 k€", stage: 3 },
+            { from: "M3", to: "P1", kind: "flow", label: "13.3 k€", stage: 3 },
+            { from: "M4", to: "P2", kind: "flow", label: "13.3 k€", stage: 3 },
+            { from: "M5", to: "P2", kind: "flow", label: "13.3 k€", stage: 3 },
+            { from: "M6", to: "P2", kind: "flow", label: "13.3 k€", stage: 3 },
+            { from: "P1", to: "TEL", kind: "tech", stage: 3 },
+            { from: "P2", to: "TEL", kind: "tech", stage: 3 },
+            { from: "P1", to: "PSCA", kind: "flow", label: "39.5 k€", stage: 4 },
+            { from: "P2", to: "PSCA", kind: "flow", label: "39.5 k€", stage: 4 },
+            { from: "P1", to: "DOM", kind: "hub", stage: 2, superEdge: true },
+            { from: "P2", to: "DOM", kind: "hub", stage: 2, superEdge: true }
+          ],
+          replayStages: [
+            { stage: 1, time: "T+0 h · Placement", caption: "12 SEPA transfers of 7,000 € credit 6 recent student accounts (84,000 € in total). No individual threshold exceeded." },
+            { stage: 2, time: "T+2 h · Hidden connections", caption: "Entity resolution: M1–M3 log in from the same mobile device (DEV-9981); M4–M6 from the same night-time IP within 6 min." },
+            { stage: 3, time: "T+5 h · Layering towards P1 and P2", caption: "95% of the funds (79,800 €) converge on two young companies linked by the normalised phone number +336••••4412." },
+            { stage: 4, time: "T+18 h · Exit to crypto", caption: "79,000 € leave P1 and P2 for the same account on a crypto platform in Lithuania. A graph layer would group it all into a single network alert (illustrative score: 0.94)." }
+          ],
+          xai: {
+            score: "0.94",
+            alertSummary: "1 network alert · 8 accounts consolidated",
+            factors: [
+              { label: "Funnel shape", pct: 38, desc: "Synchronised convergence of 6 accounts less than 40 days old towards 2 companies, then towards a single crypto beneficiary, within 72 h." },
+              { label: "Shared technical identifiers", pct: 29, desc: "1 common device ID (M1–M3), 1 common night-time IP (M4–M6), 1 common E.164 phone number (P1–P2)." },
+              { label: "Speed and pass-through rate", pct: 21, desc: "95% of incoming funds leave again within 5 hours, with a constant 5% retention." },
+              { label: "Deviation from peer group", pct: 12, desc: "Activity on accounts M1 to M6 more than 6 standard deviations above that of their segment (students, recent accounts)." }
+            ]
+          },
+          dsParagraphs: [
+            {
+              text: "Between 18 and 20 November, six personal accounts opened less than 40 days earlier ",
+              cite: { code: "[M1–M6]", nodes: ["M1", "M2", "M3", "M4", "M5", "M6"], detail: "6 personal accounts (22 to 38 days old), each having received exactly 14,000 € in 2 transfers of 7,000 €." },
+              after: " received a combined 84,000 € from twelve SEPA transfers with no apparent economic link to their declared profiles (income of 950 to 1,200 €/month)."
+            },
+            {
+              text: "Within 3 to 5 hours of being credited, 95% of the sums received (79,800 €) were sent on to two young legal entities set up three months earlier ",
+              cite: { code: "[P1 / P2]", nodes: ["P1", "P2"], detail: "SARL Talmivex Trade (invalid NAF code 9999Z) and Talmivex-Trading SASU, each receiving 3 × 13,300 € on the same day." },
+              after: ", leaving a uniform 5% retention per personal account, consistent with a money mule typology."
+            },
+            {
+              text: "Technical analysis reveals coordinated control: three personal accounts share the same mobile device identifier ",
+              cite: { code: "[DEV-9981]", nodes: ["DEV", "M1", "M2", "M3"], detail: "Unique hardware identifier DEV-9981 used to approve outgoing transfers on M1, M2 and M3." },
+              after: ", the other three logged in from the same IP address within six minutes at 2:15 am ",
+              cite2: { code: "[IP .113.8]", nodes: ["IP", "M4", "M5", "M6"], detail: "IP 203.0.113.8 recorded between 2:15 and 2:21 am on M4, M5 and M6." },
+              after2: ", and the two companies share an identical recovery phone number after E.164 normalisation ",
+              cite3: { code: "[+336..12]", nodes: ["TEL", "P1", "P2"], detail: "Phone number +336••••4412 entered in two different raw formats on P1 and P2." },
+              after3: "."
+            },
+            {
+              text: "Within 12 hours, 79,000 € was transferred in equal parts to the same recipient account at a European crypto service provider ",
+              cite: { code: "[Crypto EU]", nodes: ["PSCA", "P1", "P2"], detail: "2 outgoing transfers of 39,500 € each to the same crypto platform account in Lithuania." },
+              after: ". These objective facts point to a reasoned suspicion of layering through a network of mule accounts, justifying a suspicious transaction report to Tracfin, the French financial intelligence unit (Article L. 561-15 of the French Monetary and Financial Code)."
+            }
+          ],
+          btlPool: [
+            { id: "BTL-R104", profile: "Individual · 2 transfers of 6,200 € (total 12,400 €)", gap: "−11% below R2/R5", likelyFn: false },
+            { id: "BTL-R219", profile: "Student, 19 d · 3 instant transfers of 1,450 € → outflow of 4,100 € (2 h)", gap: "−13% below R5", likelyFn: true },
+            { id: "BTL-R308", profile: "Self-employed plumber · 8,900 € in cash over 30 d", gap: "−11% below R1", likelyFn: false },
+            { id: "BTL-R412", profile: "Micro-enterprise, 45 d · 38,200 € → outflow of 37,000 € within 14 h", gap: "−23% below R4", likelyFn: true },
+            { id: "BTL-R527", profile: "Permanent employee · 8,400 € transfer (vehicle sale)", gap: "−16% below R2", likelyFn: false },
+            { id: "BTL-R633", profile: "Restaurant owner · 9,100 € cash deposit in July", gap: "−9% below R1", likelyFn: false }
+          ]
+        }
+      },
+
+      factor: {
+        id: "factor",
+        tag: "Factoring and leasing",
+        title: "Zelvio kiting scheme — 310,000 € of fictitious invoices, split up",
+        sub: "1 recent seller (Zelvio Logistique) and 3 debtors presented as independent. Invoices under 25 k€, same phone number and same beneficial owner (40%).",
+        networkAmount: "310,000 €",
+        sliders: [
+          { id: "s1", label: "Cap per assigned invoice", unit: " €", min: 10000, max: 40000, step: 2500, def: 25000, agg: 20000 },
+          { id: "s2", label: "Concentration threshold per debtor", unit: "%", min: 15, max: 60, step: 5, def: 40, agg: 25 },
+          { id: "s3", label: "Young seller alert (min. age)", unit: " months", min: 2, max: 18, step: 1, def: 3, agg: 6 }
+        ],
+        sampleOps: [
+          { entity: "Zelvio Logistique → Quorvane Trans", op: "5 invoices assigned (21,500 € – 23,800 €) over 12 d", amount: "112,000 €", unitAmt: 23800, conc: 36, age: 5, suspect: true },
+          { entity: "Zelvio Logistique → Ostrafret", op: "4 invoices assigned (22,000 € – 24,200 €) over 10 d", amount: "94,000 €", unitAmt: 24200, conc: 30, age: 5, suspect: true },
+          { entity: "Zelvio Logistique → Nordivex Log", op: "5 invoices assigned (19,800 € – 22,500 €) over 14 d", amount: "104,000 €", unitAmt: 22500, conc: 34, age: 5, suspect: true },
+          { entity: "Industrial SME (9 years)", op: "CNC equipment invoice to a long-standing customer", amount: "38,500 €", unitAmt: 38500, conc: 18, age: 108, suspect: false },
+          { entity: "Construction workshop (4 years)", op: "Sale of a batch of site equipment to a major retailer", amount: "29,000 €", unitAmt: 29000, conc: 44, age: 48, suspect: false }
+        ],
+        evalRule: (vals, op) => {
+          return op.unitAmt >= vals.s1 || op.conc >= vals.s2 || op.age <= vals.s3;
+        },
+        computeMacroMetrics: (vals) => {
+          const fpFromS1 = Math.round(Math.max(5, Math.pow((42000 - vals.s1) / 4800, 2.0) * 4.5));
+          const fpFromS2 = Math.round(Math.max(4, Math.pow((65 - vals.s2) / 9, 1.9) * 3.8));
+          const fpFromS3 = Math.round(Math.max(2, vals.s3 * 4.2));
+          const fpCount = fpFromS1 + fpFromS2 + fpFromS3;
+
+          let capturedNodes = 0;
+          if (vals.s1 <= 24200 || vals.s2 <= 36 || vals.s3 >= 5) capturedNodes += 4;
+          const capturePct = Math.round((capturedNodes / 4) * 100);
+          const totalAlerts = fpCount + capturedNodes;
+          const fpRate = totalAlerts === 0 ? 0 : Math.round((fpCount / totalAlerts) * 1000) / 10;
+          const etpLoad = Math.round((totalAlerts / 35) * 10) / 10;
+          return { fpCount, capturedNodes, capturePct, totalAlerts, fpRate, etpLoad };
+        },
+        graph: {
+          legend: [
+            { label: "Suspicious seller (5 months)", color: "#1E4E8C" },
+            { label: "Debtors presented as independent", color: "#0A1A2F" },
+            { label: "Hidden link (phone, holding company)", color: "#007550" },
+            { label: "Common beneficial owner (40%)", color: "#B42318" },
+            { label: "Shared domiciliation address (noise)", color: "#9FB0C2" }
+          ],
+          nodes: [
+            { id: "CED", label: "Zelvio", sub: "Seller · 5 months", x: 140, y: 230, type: "mule", stage: 1, attrs: { "Company name": "SAS Zelvio Logistique", "Age": "5 months", "Financing assigned": "310,000 € (14 invoices under 25 k€)", "Phone": "+33 6 •• •• 55 90", "KYC anomaly": "NAF code missing, beneficial owner not verified" } },
+            { id: "D1", label: "D1", sub: "Quorvane · 112 k€", x: 370, y: 95, type: "pro", stage: 2, attrs: { "Role": "Assigned debtor #1", "Invoices": "5 invoices (21.5 k€ – 23.8 k€)", "Raw phone": "06.••.••.55.90", "Shareholder": "50% owned by Orbifac Invest" } },
+            { id: "D2", label: "D2", sub: "Ostrafret · 94 k€", x: 370, y: 230, type: "pro", stage: 2, attrs: { "Role": "Assigned debtor #2", "Invoices": "4 invoices (22.0 k€ – 24.2 k€)", "Raw phone": "+336••••5590", "Shareholder": "50% owned by Orbifac Invest" } },
+            { id: "D3", label: "D3", sub: "Nordivex · 104 k€", x: 370, y: 365, type: "pro", stage: 2, attrs: { "Role": "Assigned debtor #3", "Invoices": "5 invoices (19.8 k€ – 22.5 k€)", "Raw phone": "06 •• •• 55 90", "Hidden link": "Same phone number as the seller on the portal" } },
+            { id: "TELF", label: "+336..90", sub: "Phone E.164", x: 255, y: 350, type: "tech", stage: 3, attrs: { "Entity type": "Client portal phone number", "Linked entities": "Seller Zelvio + 3 debtors (4 companies)", "Normalisation": "4 raw formats → +336••••5590", "Criticality": "Direct evidence of collusion" } },
+            { id: "HOLD", label: "Orbifac", sub: "Holding company", x: 540, y: 155, type: "tech", stage: 3, attrs: { "Source": "Beneficial ownership register", "Holdings": "50% Quorvane Trans · 50% Ostrafret", "Manager": "Not declared in the initial KYC" } },
+            { id: "UBO", label: "B1", sub: "Ben. owner 40%", x: 675, y: 155, type: "exit", stage: 4, attrs: { "Status": "Indirect beneficial owner", "Ownership calculation": "80% of the holding company × 50% of the subsidiaries = 40% (threshold: more than 25%)", "Link to seller": "Former co-manager of Zelvio Logistique", "Typology": "Kiting / accommodation invoices" } },
+            { id: "DOM", label: "Dom.", sub: "Lyon 3rd · domiciliation", x: 565, y: 365, type: "hub", stage: 2, superHub: true, attrs: { "Address": "Fictitious business centre, Lyon 3rd", "Linked companies": "185 domiciled companies", "Filter status": "Ignored when the filter is on" } }
+          ],
+          edges: [
+            { from: "CED", to: "D1", kind: "flow", label: "112 k€", stage: 2 },
+            { from: "CED", to: "D2", kind: "flow", label: "94 k€", stage: 2 },
+            { from: "CED", to: "D3", kind: "flow", label: "104 k€", stage: 2 },
+            { from: "CED", to: "TELF", kind: "tech", stage: 3 },
+            { from: "D1", to: "TELF", kind: "tech", stage: 3 },
+            { from: "D2", to: "TELF", kind: "tech", stage: 3 },
+            { from: "D3", to: "TELF", kind: "tech", stage: 3 },
+            { from: "D1", to: "HOLD", kind: "tech", stage: 3 },
+            { from: "D2", to: "HOLD", kind: "tech", stage: 3 },
+            { from: "HOLD", to: "UBO", kind: "flow", label: "40%", stage: 4 },
+            { from: "D2", to: "DOM", kind: "hub", stage: 2, superEdge: true },
+            { from: "D3", to: "DOM", kind: "hub", stage: 2, superEdge: true }
+          ],
+          replayStages: [
+            { stage: 1, time: "D0 · Onboarding", caption: "SAS Zelvio Logistique (5 months old) enters a factoring relationship. NAF code missing, beneficial owner not verified." },
+            { stage: 2, time: "D+1 to D+14 · Split assignments", caption: "14 invoices between 19.8 k€ and 24.2 k€ (310,000 €) assigned across 3 debtors. All stay below the 25 k€ cap." },
+            { stage: 3, time: "D+14 · Phone and beneficial owners", caption: "Phone normalisation (+336••••5590) links the seller to the 3 debtors; cross-checking with the beneficial ownership register reveals the holding company Orbifac Invest." },
+            { stage: 4, time: "D+15 · Collusion alert", caption: "Calculating the ownership chain (80% × 50% = 40%) shows common control. A single network alert would be raised before the last disbursement (illustrative score: 0.96)." }
+          ],
+          xai: {
+            score: "0.96",
+            alertSummary: "1 collusion alert · 310,000 € exposed",
+            factors: [
+              { label: "Technical collusion between seller and debtors", pct: 41, desc: "Same E.164-normalised phone number shared by the seller and the 3 supposedly independent debtors." },
+              { label: "Undeclared indirect beneficial owner", pct: 28, desc: "40% indirect ownership (>25%) via Orbifac Invest in 2 of the 3 debtors, missing from the KYC file." },
+              { label: "Splitting calibrated below the threshold", pct: 20, desc: "14 invoices concentrated between 80% and 97% of the 25,000 € per-invoice cap within 14 days." },
+              { label: "Seller profile and age anomaly", pct: 11, desc: "A 5-month-old company with no consistent sector history mobilising 310,000 € of receivables." }
+            ]
+          },
+          dsParagraphs: [
+            {
+              text: "SAS Zelvio Logistique, set up 5 months ago ",
+              cite: { code: "[Zelvio]", nodes: ["CED"], detail: "Seller onboarded without a validated NAF code or an automated beneficial owner check." },
+              after: ", assigned fourteen invoices totalling 310,000 € over a 14-day period, all calibrated between 19,800 € and 24,200 €, just below the 25,000 € per-invoice control threshold."
+            },
+            {
+              text: "These receivables relate to three debtors presented as economically independent ",
+              cite: { code: "[3 Debtors]", nodes: ["D1", "D2", "D3"], detail: "Quorvane Trans (112 k€), Ostrafret (94 k€) and Nordivex Log (104 k€), accounting for 100% of the assignments." },
+              after: ", but E.164 normalisation of the contact details reveals the same recovery phone number shared by the seller and the three debtors ",
+              cite2: { code: "[+336..90]", nodes: ["TELF", "CED", "D1", "D2", "D3"], detail: "4 different raw formats normalised to +336••••5590." },
+              after2: "."
+            },
+            {
+              text: "Cross-checking with the beneficial ownership register also reveals an intermediate holding company ",
+              cite: { code: "[Orbifac Invest]", nodes: ["HOLD", "D1", "D2"], detail: "Holding company owning 50% of Quorvane Trans and 50% of Ostrafret, missing from the KYC declarations." },
+              after: " that gives the same beneficial owner 40% indirect ownership (80% × 50%) ",
+              cite2: { code: "[Ben. owner 40%]", nodes: ["UBO", "HOLD"], detail: "B1, common undeclared beneficial owner (more than 25%)." },
+              after2: ". These factual elements point to a reasoned suspicion of fictitious invoicing / factoring kiting."
+            }
+          ],
+          btlPool: [
+            { id: "BTL-F112", profile: "Construction seller, 6 months · 3 invoices of 22,400 € to the same debtor", gap: "−10% below 25 k€", likelyFn: true },
+            { id: "BTL-F205", profile: "Haulier, 7 years · 1 invoice of 21,000 € to a distributor", gap: "−16% below 25 k€", likelyFn: false },
+            { id: "BTL-F318", profile: "IT reseller, 4 months · 4 invoices of 23,100 € · 2 recent debtors", gap: "−8% below 25 k€", likelyFn: true },
+            { id: "BTL-F409", profile: "Printing firm, 11 years · 19,800 € · regular customer", gap: "−21% below 25 k€", likelyFn: false },
+            { id: "BTL-F514", profile: "Joinery, 5 years · 20,500 € · 45-day payment honoured", gap: "−18% below 25 k€", likelyFn: false },
+            { id: "BTL-F622", profile: "Logistics firm, 9 years · 22,900 € · listed key account", gap: "−8% below 25 k€", likelyFn: false }
+          ]
+        }
+      }
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      scenarioId: "retail",
+      step: 1,
+      subtab: "ds",
+      sliderVals: {},
+      filterSuperNode: true,
+      selectedNodeId: null,
+      replayStage: 4,
+      replayTimer: null,
+      highlightedNodes: [],
+      btlSeed: 20261201,
+      btlZone: 25,
+      btlSamples: [],
+      btlVerdicts: {}
+    };
+
+    function fmt1(v) {
+      return Number(v).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function scrollToLab() {
+      const top = document.getElementById("flSteps").getBoundingClientRect().top;
+      if (top < 0) window.scrollTo({ top: window.scrollY + top - 8, behavior: "smooth" });
+    }
+
+    function getScenario() {
+      return SCENARIOS[appState.scenarioId];
+    }
+
+    function initScenarioState(scenId) {
+      stopReplay();
+      appState.scenarioId = scenId;
+      const scen = getScenario();
+      appState.sliderVals = {};
+      scen.sliders.forEach(s => { appState.sliderVals[s.id] = s.def; });
+      appState.selectedNodeId = scen.graph.nodes[0].id;
+      appState.replayStage = 4;
+      appState.highlightedNodes = [];
+      appState.btlVerdicts = {};
+      generateBtlSample();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 4. STEP 1 — WHAT-IF SIMULATOR & SVG TRADEOFF CURVE
+    // =========================================================================
+    function renderStep1() {
+      const scen = getScenario();
+      const metrics = scen.computeMacroMetrics(appState.sliderVals);
+
+      // KPI Strip
+      const capClass = metrics.capturePct === 0 ? "danger" : (metrics.capturePct < 100 ? "warn" : "success");
+      const fpClass = Number(metrics.fpRate) >= 95 ? "danger" : (Number(metrics.fpRate) >= 85 ? "warn" : "success");
+
+      document.getElementById("step1Kpis").innerHTML = `
+        <div class="kpi-box ${capClass}">
+          <div class="kpi-label">Criminal network detected</div>
+          <div class="kpi-val">${metrics.capturePct}%</div>
+          <div class="kpi-hint">${metrics.capturePct === 0 ? scen.networkAmount + " slipped under the radar" : "Isolated entities with no network view"}</div>
+        </div>
+        <div class="kpi-box ${fpClass}">
+          <div class="kpi-label">False positive rate</div>
+          <div class="kpi-val">${fmt1(metrics.fpRate)}%</div>
+          <div class="kpi-hint">${metrics.fpCount} false alerts out of 500\u00a0transactions</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total alert volume</div>
+          <div class="kpi-val">${metrics.totalAlerts}</div>
+          <div class="kpi-hint">Including ${metrics.capturedNodes} genuinely suspicious entities</div>
+        </div>
+        <div class="kpi-box ${Number(metrics.etpLoad) > 3.5 ? "danger" : ""}">
+          <div class="kpi-label">Estimated analyst workload</div>
+          <div class="kpi-val">${fmt1(metrics.etpLoad)}\u00a0FTE</div>
+          <div class="kpi-hint">${Number(metrics.etpLoad) > 3.5 ? "Risk of overload and analyst fatigue" : "Manageable workload, but blind"}</div>
+        </div>
+      `;
+
+      // Sliders
+      const slidersEl = document.getElementById("slidersContainer");
+      slidersEl.innerHTML = scen.sliders.map(s => {
+        const val = appState.sliderVals[s.id];
+        return `
+          <div class="slider-group">
+            <div class="slider-head">
+              <span class="slider-label">${s.label}</span>
+              <span class="slider-val">${val.toLocaleString("en-GB")}${s.unit}</span>
+            </div>
+            <input type="range" data-sid="${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${val}" />
+            <div class="slider-scale">
+              <span>${s.min.toLocaleString("en-GB")}${s.unit}</span>
+              <span>${s.max.toLocaleString("en-GB")}${s.unit}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      slidersEl.querySelectorAll('input[type="range"]').forEach(inp => {
+        inp.addEventListener("input", e => {
+          appState.sliderVals[e.target.dataset.sid] = Number(e.target.value);
+          renderStep1();
+        });
+      });
+
+      // Tradeoff status badge
+      const statusTag = document.getElementById("tradeoffStatus");
+      if (metrics.capturePct === 0) {
+        statusTag.textContent = "Critical blind spot (0% detected)";
+        statusTag.className = "tag tag-danger";
+      } else if (metrics.fpCount > 120) {
+        statusTag.textContent = "Explosion of false positives";
+        statusTag.className = "tag tag-danger";
+      } else {
+        statusTag.textContent = "Partial detection, high noise";
+        statusTag.className = "tag tag-warn";
+      }
+
+      // Draw SVG Tradeoff Chart
+      drawTradeoffChart(metrics);
+
+      // Operations Table
+      const tbody = document.getElementById("step1TableBody");
+      tbody.innerHTML = scen.sampleOps.map(op => {
+        const triggered = scen.evalRule(appState.sliderVals, op);
+        let badge = "";
+        if (op.suspect && !triggered) badge = `<span class="tag tag-danger">False negative (missed)</span>`;
+        else if (op.suspect && triggered) badge = `<span class="tag tag-warn">Isolated alert (no network)</span>`;
+        else if (!op.suspect && triggered) badge = `<span class="tag tag-coral">False positive (noise)</span>`;
+        else badge = `<span class="tag tag-success">True negative (nothing to report)</span>`;
+
+        return `
+          <tr class="${op.suspect ? "row-suspect" : ""} ${triggered ? "row-alert" : ""}">
+            <td><strong>${op.entity}</strong></td>
+            <td>${op.op}</td>
+            <td style="white-space:nowrap; font-weight:700;">${op.amount}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function drawTradeoffChart(metrics) {
+      const svg = document.getElementById("tradeoffSvg");
+      const padL = 52, padR = 24, padT = 18, padB = 34;
+      const W = 640, H = 210;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Map current point: x = capturePct (0..100), y = fpCount capped at 320
+      const clampedFp = Math.min(320, metrics.fpCount);
+      const px = padL + (metrics.capturePct / 100) * plotW;
+      const py = padT + plotH - (clampedFp / 320) * plotH;
+
+      // Reference curve (typical exponential explosion of FP on static rules)
+      let pathD = "";
+      for (let i = 0; i <= 20; i++) {
+        const cap = i * 5;
+        const fp = 18 + Math.pow(cap / 100, 2.6) * 265;
+        const x = padL + (cap / 100) * plotW;
+        const y = padT + plotH - (Math.min(320, fp) / 320) * plotH;
+        pathD += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1) + " ";
+      }
+
+      // Objectif illustratif : 100 % du reseau, 1 seule alerte
+      const gx = padL + plotW - 10;
+      const gy = padT + plotH - 12;
+
+      svg.innerHTML = `
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#F4F6F8" stroke="#D5DCE4" rx="6" />
+        <line x1="${padL}" y1="${padT + plotH * 0.5}" x2="${padL + plotW}" y2="${padT + plotH * 0.5}" stroke="#D5DCE4" stroke-dasharray="4 4" />
+        <line x1="${padL + plotW * 0.5}" y1="${padT}" x2="${padL + plotW * 0.5}" y2="${padT + plotH}" stroke="#D5DCE4" stroke-dasharray="4 4" />
+
+        <path d="${pathD}" fill="none" stroke="#9FB0C2" stroke-width="2.5" stroke-dasharray="6 4" />
+        <text x="${padL + 10}" y="${padT + 16}" font-size="11" fill="#4F5D6C" font-weight="600">Analyst saturation zone</text>
+
+        <!-- Objectif illustratif -->
+        <circle cx="${gx}" cy="${gy}" r="8" fill="#007550" />
+        <text x="${gx - 12}" y="${gy - 12}" font-size="11" fill="#007550" font-weight="700" text-anchor="end">Graph + AI target (illustrative)</text>
+
+        <!-- Current Operating Point -->
+        <circle cx="${px}" cy="${py}" r="11" fill="rgba(30,78,140,0.18)" />
+        <circle cx="${px}" cy="${py}" r="6.5" fill="#1E4E8C" stroke="#0A1A2F" stroke-width="2" />
+        <text x="${Math.min(W - 250, Math.max(padL + 10, px + 12))}" y="${Math.max(padT + 26, py - 8)}" font-size="11.5" fill="#0A1A2F" font-weight="800">
+          Current setting (${metrics.capturePct}% · ${metrics.fpCount} false positives)
+        </text>
+
+        <!-- Axes Labels -->
+        <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#4F5D6C" font-weight="700">Criminal network coverage (%)</text>
+        <text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" fill="#4F5D6C" font-weight="700" transform="rotate(-90 16 ${padT + plotH / 2})">False positives</text>
+      `;
+    }
+
+    // =========================================================================
+    // 5. SVG GRAPH RENDERER (Used in Step 2, Step 3 Replay, Step 4 Sourced DS)
+    // =========================================================================
+    function getNodeColor(type) {
+      switch (type) {
+        case "mule": return "#1E4E8C";
+        case "pro": return "#0A1A2F";
+        case "tech": return "#007550";
+        case "exit": return "#B42318";
+        case "hub": return "#9FB0C2";
+        default: return "#C9D3DE";
+      }
+    }
+
+    function renderGraphSvg(svgId, options = {}) {
+      const scen = getScenario();
+      const svg = document.getElementById(svgId);
+      const maxStage = options.maxStage || 4;
+      const showNoise = options.showSuperNoise || false;
+      const highlightSet = new Set(options.highlightNodes || []);
+      const hasHighlight = highlightSet.size > 0;
+      const interactive = Boolean(options.interactive);
+
+      const nodeMap = {};
+      scen.graph.nodes.forEach(n => { nodeMap[n.id] = n; });
+
+      let html = `
+        <defs>
+          <marker id="arrow-${svgId}" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0A1A2F" />
+          </marker>
+          <marker id="arrow-coral-${svgId}" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E8C" />
+          </marker>
+        </defs>
+      `;
+
+      // If Super-Node Filter is OFF, generate 26 legitimate domiciled companies polluting the graph!
+      if (showNoise) {
+        const hub = scen.graph.nodes.find(n => n.superHub);
+        if (hub) {
+          const rng = mulberry32(42);
+          for (let i = 0; i < 26; i++) {
+            const angle = (i / 26) * Math.PI * 2;
+            const dist = 58 + rng() * 68;
+            const nx = Math.max(24, Math.min(736, hub.x + Math.cos(angle) * dist));
+            const ny = Math.max(20, Math.min(420, hub.y + Math.sin(angle) * dist));
+            html += `<line x1="${hub.x}" y1="${hub.y}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#C9D3DE" stroke-width="1" stroke-dasharray="2 2" opacity="0.85" />`;
+            html += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="#C9D3DE" stroke="#9FB0C2" stroke-width="1" />`;
+          }
+          html += `<text x="${hub.x}" y="${Math.min(432, hub.y + 84)}" text-anchor="middle" font-size="11" fill="#B42318" font-weight="800">Over-linking: 26 unrelated companies clutter the graph</text>`;
+        }
+      }
+
+      // Render Edges
+      scen.graph.edges.forEach(e => {
+        if (e.superEdge && !showNoise) return;
+        const visible = e.stage <= maxStage;
+        if (!visible) return;
+
+        const n1 = nodeMap[e.from];
+        const n2 = nodeMap[e.to];
+        const isFlow = e.kind === "flow";
+        const isFresh = options.replayMode && e.stage === maxStage;
+        const edgeHit = !hasHighlight || (highlightSet.has(e.from) && highlightSet.has(e.to));
+        const opacity = edgeHit ? (e.superEdge ? 0.6 : 0.9) : 0.16;
+
+        const stroke = isFlow ? (isFresh ? "#1E4E8C" : "#0A1A2F") : (e.kind === "hub" ? "#9FB0C2" : "#007550");
+        const dash = isFlow ? "" : 'stroke-dasharray="5 4"';
+        const marker = isFlow ? `marker-end="url(#${isFresh ? "arrow-coral" : "arrow"}-${svgId})"` : "";
+
+        html += `
+          <line class="svg-edge" x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}"
+            stroke="${stroke}" stroke-width="${isFresh ? 3 : (isFlow ? 2.2 : 1.7)}"
+            ${dash} ${marker} opacity="${opacity}" />
+        `;
+
+        if (e.label) {
+          const mx = (n1.x + n2.x) / 2;
+          const my = (n1.y + n2.y) / 2 - 5;
+          html += `
+            <text x="${mx}" y="${my}" text-anchor="middle" font-size="10.5" font-weight="700"
+              fill="${isFresh ? "#1E4E8C" : "#2B3A4B"}" opacity="${opacity}">${e.label}</text>
+          `;
+        }
+      });
+
+      // Render Nodes
+      scen.graph.nodes.forEach(n => {
+        if (n.superHub && !showNoise) return;
+        const visible = n.stage <= maxStage;
+        if (!visible) return;
+
+        const color = getNodeColor(n.type);
+        const isSelected = interactive && appState.selectedNodeId === n.id;
+        const isHit = !hasHighlight || highlightSet.has(n.id);
+        const isFresh = options.replayMode && n.stage === maxStage;
+        const opacity = isHit ? 1 : 0.2;
+
+        const shape = n.type === "tech"
+          ? `<rect x="${n.x - 36}" y="${n.y - 16}" width="72" height="32" rx="7" fill="${color}" stroke="${isSelected ? "#05F1A2" : "#FFFFFF"}" stroke-width="${isSelected ? 4 : 2}" />`
+          : `<circle cx="${n.x}" cy="${n.y}" r="${n.type === "exit" ? 26 : 22}" fill="${color}" stroke="${isSelected ? "#05F1A2" : "#FFFFFF"}" stroke-width="${isSelected ? 4 : 2}" />`;
+
+        const pulse = (isFresh || (hasHighlight && highlightSet.has(n.id)))
+          ? `<circle class="pulse-ring" cx="${n.x}" cy="${n.y}" r="${n.type === "tech" ? 28 : 28}" fill="none" stroke="#1E4E8C" />`
+          : "";
+
+        html += `
+          <g class="svg-node" data-nid="${n.id}" opacity="${opacity}">
+            ${pulse}
+            ${shape}
+            <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${n.label}</text>
+            <text x="${n.x}" y="${n.y + (n.type === "tech" ? 29 : 35)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2B3A4B">${n.sub}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+
+      if (interactive) {
+        svg.querySelectorAll(".svg-node").forEach(el => {
+          el.addEventListener("click", () => {
+            appState.selectedNodeId = el.dataset.nid;
+            renderStep2();
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. STEP 2 — ENTITY RESOLUTION & SUPER-NODE FILTER
+    // =========================================================================
+    function renderStep2() {
+      const scen = getScenario();
+      const showNoise = !appState.filterSuperNode;
+
+      renderGraphSvg("graphSvgStep2", {
+        maxStage: 4,
+        showSuperNoise: showNoise,
+        interactive: true
+      });
+
+      // Legend
+      document.getElementById("graphLegend").innerHTML = scen.graph.legend.map(l => `
+        <span class="legend-item"><span class="legend-swatch" style="background:${l.color}"></span>${l.label}</span>
+      `).join("");
+
+      // Super-node badge & explanation
+      const badge = document.getElementById("superNodeBadge");
+      const explain = document.getElementById("superNodeExplain");
+      if (appState.filterSuperNode) {
+        badge.textContent = "Filter on · readable graph";
+        badge.className = "tag tag-success";
+        explain.textContent = "The engine automatically excludes chaining through the commercial domiciliation address (degree > 15 companies), avoiding over-linking while keeping the discriminating identifiers.";
+      } else {
+        badge.textContent = "Over-linking!";
+        badge.className = "tag tag-danger";
+        explain.textContent = "Without a super-node filter, a domiciliation address artificially links dozens of legitimate companies and makes the investigation unworkable.";
+      }
+
+      // Inspector
+      const node = scen.graph.nodes.find(n => n.id === appState.selectedNodeId) || scen.graph.nodes[0];
+      const insp = document.getElementById("entityInspector");
+      const rows = Object.entries(node.attrs).map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("");
+      insp.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <span style="width:14px; height:14px; border-radius:4px; background:${getNodeColor(node.type)}; display:inline-block;"></span>
+          <strong style="font-size:15px; color:var(--navy);">${node.label}</strong>
+          <span class="tag">${node.sub}</span>
+        </div>
+        <ul class="kv-list">${rows}</ul>
+      `;
+    }
+
+    // =========================================================================
+    // 7. STEP 3 — CHRONOLOGICAL REPLAY & EXPLAINABILITY
+    // =========================================================================
+    function stopReplay() {
+      if (appState.replayTimer) {
+        clearInterval(appState.replayTimer);
+        appState.replayTimer = null;
+      }
+      const playBtn = document.getElementById("replayPlayBtn");
+      if (playBtn) playBtn.textContent = "▶ Replay the sequence";
+    }
+
+    function renderStep3() {
+      const scen = getScenario();
+      const stages = scen.graph.replayStages;
+      const curStageObj = stages.find(s => s.stage === appState.replayStage) || stages[stages.length - 1];
+
+      // Replay Step Buttons
+      const btnsEl = document.getElementById("replayStepButtons");
+      btnsEl.innerHTML = stages.map(st => `
+        <button class="replay-pill ${st.stage === appState.replayStage ? "active" : ""}" data-st="${st.stage}" type="button">
+          ${st.time}
+        </button>
+      `).join("");
+
+      btnsEl.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => {
+          stopReplay();
+          appState.replayStage = Number(b.dataset.st);
+          renderStep3();
+        });
+      });
+
+      document.getElementById("replayCaption").textContent = curStageObj.caption;
+
+      renderGraphSvg("graphSvgStep3", {
+        maxStage: appState.replayStage,
+        showSuperNoise: false,
+        replayMode: true
+      });
+
+      // XAI Panel
+      document.getElementById("xaiScoreVal").textContent = scen.graph.xai.score + " / 1";
+      document.getElementById("xaiAlertCount").textContent = scen.graph.xai.alertSummary;
+      document.getElementById("xaiBarsContainer").innerHTML = scen.graph.xai.factors.map(f => `
+        <div class="xai-bar-row">
+          <div class="xai-bar-meta">
+            <span>${f.label}</span>
+            <span style="color:var(--coral-dark);">+${f.pct}%</span>
+          </div>
+          <div class="xai-track"><div class="xai-fill" style="width:${Math.min(100, f.pct * 2.1)}%;"></div></div>
+          <div class="xai-desc">${f.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 8. STEP 4 — SOURCED DS & BTL SHA-256 PROOF
+    // =========================================================================
+    function renderStep4() {
+      const scen = getScenario();
+
+      // Toggle subtab panels
+      document.getElementById("subtabDs").classList.toggle("active", appState.subtab === "ds");
+      document.getElementById("subtabBtl").classList.toggle("active", appState.subtab === "btl");
+      document.getElementById("panelDs").classList.toggle("hidden", appState.subtab !== "ds");
+      document.getElementById("panelBtl").classList.toggle("hidden", appState.subtab !== "btl");
+
+      // Render Sourced DS Draft
+      const citesIndex = [];
+      const dsHtml = scen.graph.dsParagraphs.map(p => {
+        let out = p.text;
+        const addCite = c => {
+          const idx = citesIndex.length;
+          citesIndex.push(c);
+          return `<span class="cite-pill" data-cidx="${idx}">${c.code}</span>`;
+        };
+        if (p.cite) out += addCite(p.cite) + (p.after || "");
+        if (p.cite2) out += addCite(p.cite2) + (p.after2 || "");
+        if (p.cite3) out += addCite(p.cite3) + (p.after3 || "");
+        return `<p>${out}</p>`;
+      }).join("");
+
+      const dsContainer = document.getElementById("dsDraftContainer");
+      dsContainer.innerHTML = dsHtml;
+
+      const focusCite = idx => {
+        const c = citesIndex[idx];
+        appState.highlightedNodes = c ? c.nodes : [];
+        dsContainer.querySelectorAll(".cite-pill").forEach((el, i) => {
+          el.classList.toggle("active", i === idx);
+        });
+        document.getElementById("citeFocusTag").textContent = c ? "Evidence: " + c.code : "All evidence";
+        document.getElementById("citeDetailBox").innerHTML = c
+          ? `<strong style="color:var(--navy);">Sourced document ${c.code}:</strong> ${c.detail}`
+          : "Tap or hover over a citation in the text to isolate the supporting document and the related nodes.";
+        renderGraphSvg("graphSvgStep4", { maxStage: 4, highlightNodes: appState.highlightedNodes });
+      };
+
+      dsContainer.querySelectorAll(".cite-pill").forEach(el => {
+        const idx = Number(el.dataset.cidx);
+        el.addEventListener("mouseenter", () => focusCite(idx));
+        el.addEventListener("click", () => focusCite(idx));
+      });
+
+      renderGraphSvg("graphSvgStep4", { maxStage: 4, highlightNodes: appState.highlightedNodes });
+
+      // Render BTL Section
+      renderBtlTableAndHash();
+    }
+
+    function generateBtlSample() {
+      const scen = getScenario();
+      const rng = mulberry32(appState.btlSeed);
+      // Deterministically shuffle pool using the audit seed
+      const pool = scen.graph.btlPool.map(item => ({ ...item, sortKey: rng() }));
+      pool.sort((a, b) => a.sortKey - b.sortKey);
+      appState.btlSamples = pool;
+    }
+
+    function renderBtlTableAndHash() {
+      const tbody = document.getElementById("btlTableBody");
+      tbody.innerHTML = appState.btlSamples.map(item => {
+        const v = appState.btlVerdicts[item.id] || null;
+        return `
+          <tr>
+            <td style="font-family:monospace; font-weight:700; color:var(--navy);">${item.id}</td>
+            <td>${item.profile}</td>
+            <td><span class="tag">${item.gap}</span></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="verdict-btn ${v === "TN" ? "ok-active" : ""}" data-id="${item.id}" data-v="TN">True negative (nothing to report)</button>
+              <button type="button" class="verdict-btn ${v === "FN" ? "fn-active" : ""}" data-id="${item.id}" data-v="FN">False negative!</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".verdict-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.btlVerdicts[btn.dataset.id] = btn.dataset.v;
+          renderBtlTableAndHash();
+        });
+      });
+
+      const reviewed = Object.keys(appState.btlVerdicts).length;
+      const fnCount = Object.values(appState.btlVerdicts).filter(v => v === "FN").length;
+      document.getElementById("btlRateVal").textContent = `${reviewed} / ${appState.btlSamples.length} cases reviewed · ${fnCount} false negative(s)`;
+      document.getElementById("btlRateHint").textContent = fnCount > 0
+        ? "False negatives exist below the threshold: recalibration or a graph layer, to be documented for internal control."
+        : "Qualify the cases to document the residual false negative rate.";
+
+      // Real SHA-256 over canonical audit payload
+      const payload = JSON.stringify({
+        scenario: appState.scenarioId,
+        btlZonePct: appState.btlZone,
+        seed: appState.btlSeed,
+        sampleOrder: appState.btlSamples.map(x => x.id),
+        verdicts: appState.btlVerdicts
+      });
+      document.getElementById("btlSha256Output").textContent = sha256Hex(payload);
+    }
+
+    // =========================================================================
+    // 9. MASTER RENDER & EVENT WIRING
+    // =========================================================================
+    function renderAll() {
+      const scen = getScenario();
+
+      // Header scenario buttons
+      document.getElementById("btnScenRetail").classList.toggle("active", appState.scenarioId === "retail");
+      document.getElementById("btnScenFactor").classList.toggle("active", appState.scenarioId === "factor");
+
+      // Banner
+      document.getElementById("bannerTag").textContent = scen.tag;
+      document.getElementById("bannerTitle").textContent = scen.title;
+      document.getElementById("bannerSub").textContent = scen.sub;
+
+      // Stepper tabs & visibility
+      document.querySelectorAll(".step-tab").forEach(t => {
+        t.classList.toggle("active", Number(t.dataset.step) === appState.step);
+      });
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("step" + i).classList.toggle("hidden", appState.step !== i);
+      }
+
+      if (appState.step === 1) renderStep1();
+      if (appState.step === 2) renderStep2();
+      if (appState.step === 3) renderStep3();
+      if (appState.step === 4) renderStep4();
+    }
+
+    // Global Listeners
+    document.getElementById("btnScenRetail").addEventListener("click", () => initScenarioState("retail"));
+    document.getElementById("btnScenFactor").addEventListener("click", () => initScenarioState("factor"));
+
+    document.querySelectorAll(".step-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        stopReplay();
+        appState.step = Number(tab.dataset.step);
+        renderAll();
+        scrollToLab();
+      });
+    });
+
+    document.getElementById("presetCurrent").addEventListener("click", () => {
+      getScenario().sliders.forEach(s => { appState.sliderVals[s.id] = s.def; });
+      renderStep1();
+    });
+
+    document.getElementById("presetAggressive").addEventListener("click", () => {
+      getScenario().sliders.forEach(s => { appState.sliderVals[s.id] = s.agg; });
+      renderStep1();
+    });
+
+    document.getElementById("goStep2Btn").addEventListener("click", () => { appState.step = 2; renderAll(); scrollToLab(); });
+    document.getElementById("goStep3Btn").addEventListener("click", () => { appState.step = 3; appState.replayStage = 1; renderAll(); startReplay(); scrollToLab(); });
+    document.getElementById("goStep4Btn").addEventListener("click", () => { stopReplay(); appState.step = 4; renderAll(); scrollToLab(); });
+
+    document.getElementById("superNodeToggle").addEventListener("change", e => {
+      appState.filterSuperNode = e.target.checked;
+      renderStep2();
+    });
+
+    function startReplay() {
+      stopReplay();
+      appState.replayStage = 1;
+      renderStep3();
+      document.getElementById("replayPlayBtn").textContent = "⏸ Pause";
+      appState.replayTimer = setInterval(() => {
+        if (appState.replayStage < 4) {
+          appState.replayStage++;
+          renderStep3();
+        } else {
+          stopReplay();
+        }
+      }, 1700);
+    }
+
+    document.getElementById("replayPlayBtn").addEventListener("click", () => {
+      if (appState.replayTimer) stopReplay();
+      else startReplay();
+    });
+
+    document.getElementById("subtabDs").addEventListener("click", () => { appState.subtab = "ds"; renderStep4(); });
+    document.getElementById("subtabBtl").addEventListener("click", () => { appState.subtab = "btl"; renderStep4(); });
+
+    document.getElementById("validateDsBtn").addEventListener("click", () => {
+      const name = document.getElementById("analystNameInput").value.trim() || "Analyst not specified";
+      const now = new Date().toLocaleString("en-GB");
+      document.getElementById("dsValidationStamp").textContent =
+        `✓ Validated and timestamped by ${name} on ${now}. In real life, the report would then be filed on ERMES, Tracfin’s reporting platform: nothing is sent from this demonstration.`;
+    });
+
+    document.getElementById("copyDsBtn").addEventListener("click", () => {
+      const text = document.getElementById("dsDraftContainer").innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById("dsValidationStamp").textContent = "Text copied to the clipboard.";
+        });
+      }
+    });
+
+    document.getElementById("btlZoneSlider").addEventListener("input", e => {
+      appState.btlZone = Number(e.target.value);
+      document.getElementById("btlZoneVal").textContent = "\u2212" + appState.btlZone + "%";
+      renderBtlTableAndHash();
+    });
+
+    document.getElementById("btlGenerateBtn").addEventListener("click", () => {
+      appState.btlSeed = Number(document.getElementById("btlSeedInput").value) || 20261201;
+      appState.btlVerdicts = {};
+      generateBtlSample();
+      renderBtlTableAndHash();
+    });
+
+    // Modal
+    const modal = document.getElementById("diagModal");
+    document.getElementById("openDiagModal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeDiagModal").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("closeDiagModal2").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // Bootstrap
+    initScenarioState("retail");
+  </script>
+</main>
+<footer style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: 48px clamp(20px, 3.4vw, 48px) 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #4F5D6C">
+<img src="../assets/img/logo_n.png" alt="Actalan" style="height: 24px; width: auto; display: block" width="900" height="371" loading="lazy" decoding="async">
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0 28px">
+<a href="../en/index.html#expertises" style="display: flex; align-items: center; min-height: 44px">Expertise</a>
+<a href="../en/case-studies.html" style="display: flex; align-items: center; min-height: 44px">Case studies</a>
+<a href="../en/regulatory-roadmap.html" style="display: flex; align-items: center; min-height: 44px">Regulatory roadmap</a>
+<a href="../diagnostics.html" data-dg-foot style="display: flex; align-items: center; min-height: 44px">Diagnostics</a>
+<a href="../en/perspectives.html" style="display: flex; align-items: center; min-height: 44px">Our perspectives</a>
+<a href="../en/the-firm.html" style="display: flex; align-items: center; min-height: 44px">The firm</a>
+<a href="../en/careers.html" style="display: flex; align-items: center; min-height: 44px">Careers</a>
+<a href="https://ui.boondmanager.com/?customerCode=actalan" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 44px">Consultant portal</a>
+<a href="https://www.linkedin.com/company/actalan/" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 44px">LinkedIn</a>
+<a href="../en/legal-notice.html" style="display: flex; align-items: center; min-height: 44px">Legal notice</a>
+</nav>
+<span>FR · EN · PT</span>
+<span>© 2026 Actalan</span>
+</footer>
+
+</div>
+</div>
+
+<div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+<div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px">
+<img src="../assets/img/logo_n.png" alt="Actalan" style="height:30px;width:auto;display:block" width="900" height="371" loading="lazy" decoding="async">
+<button type="button" data-close aria-label="Fermer le menu">×</button>
+</div>
+<div data-menu-lang="en" style="display:flex;flex-direction:column"><a class="mi" href="../en/index.html">Home</a><a class="mi" href="../en/accounting-interpretation.html">Accounting interpretation</a><a class="mi" href="../en/core-banking.html">Core banking</a><a class="mi" href="../en/data-ai.html">Data and AI</a><a class="mi" href="../en/ai-financial-crime.html">AI and financial crime</a><a class="mi" href="../en/actarule.html">Actarule</a><a class="mi" href="../en/finance-advisory.html">Finance Advisory</a><a class="mi" href="../en/ognosys.html">Ognosys</a><a class="mi" href="../en/the-firm.html">The firm and careers</a><a class="mi" href="../en/careers.html">Careers</a><a class="mi" href="../en/case-studies.html">Case studies</a><a class="mi" href="../en/perspectives.html">Our perspectives</a><a class="mi" href="../en/regulatory-roadmap.html">Regulatory roadmap</a><a class="mi" data-dg-menu href="../diagnostics.html">Diagnostics</a><a class="mi" href="../en/banking.html">Banking</a><a class="mi" href="../en/specialised-finance.html">Specialised finance</a><a class="mi" href="../en/private-banking.html">Private banking and asset management</a><a class="mi" href="../en/public-institutions.html">Public financial institutions</a><a class="mi" href="../en/insurance.html">Insurance and social protection</a><a class="mi" href="https://ui.boondmanager.com/?customerCode=actalan" target="_blank" rel="noopener">Consultant portal <span aria-hidden="true" style="font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:20px">↗</span></a><a href="mailto:serge.ribeiro@actalan.com?subject=Contact%20site%20Actalan" style="margin-top:28px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:12px;background:#05F1A2;color:#0A1A2F;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Talk to a partner <span aria-hidden="true">→</span></a></div>
+</div>
+<script src="../assets/site.js" defer></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8610de99f9464a0980f2719b00d64016"}'></script>
+</body>
+</html>

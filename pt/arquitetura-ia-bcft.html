@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA e BC/FT: que arquitetura para o seu dispositivo? — Actalan</title>
+<meta name="description" content="Orientador em três perguntas e comparação das cinco famílias de soluções de IA para a prevenção do branqueamento: papel, ponto forte, pontos de atenção, cobertura.">
+<link rel="canonical" href="https://actalan.com/pt/arquitetura-ia-bcft.html">
+<link rel="alternate" hreflang="fr" href="https://actalan.com/architecture-ia-lcb-ft.html">
+<link rel="alternate" hreflang="en" href="https://actalan.com/en/ai-aml-architecture.html">
+<link rel="alternate" hreflang="pt" href="https://actalan.com/pt/arquitetura-ia-bcft.html">
+<link rel="alternate" hreflang="x-default" href="https://actalan.com/architecture-ia-lcb-ft.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Actalan">
+<meta property="og:title" content="IA e BC/FT: que arquitetura para o seu dispositivo? — Actalan">
+<meta property="og:description" content="Orientador em três perguntas e comparação das cinco famílias de soluções de IA para a prevenção do branqueamento: papel, ponto forte, pontos de atenção, cobertura.">
+<meta property="og:url" content="https://actalan.com/pt/arquitetura-ia-bcft.html">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:image" content="https://actalan.com/assets/img/og-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://actalan.com/pt/index.html"}, {"@type": "ListItem", "position": 2, "name": "IA e prevenção do branqueamento", "item": "https://actalan.com/pt/ia-seguranca-financeira.html"}, {"@type": "ListItem", "position": 3, "name": "Arquitetura de IA e BC/FT", "item": "https://actalan.com/pt/arquitetura-ia-bcft.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu-principal">Saltar para o conteúdo</a>
+<div class="view">
+<div style="font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0A1A2F; background: #FFFFFF; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow: hidden">
+
+<header style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; position: relative; padding: 30px clamp(20px, 3.4vw, 48px) 0; display: flex; align-items: center; justify-content: space-between; gap: 12px 12px; flex-wrap: wrap">
+<a href="../pt/index.html" aria-label="Actalan, início" style="display: flex; align-items: center; gap: 14px; min-height: 56px; box-sizing: border-box; padding: 0"><span class="only-s" data-burger role="button" tabindex="0" aria-label="Abrir o menu" style="width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 12px; background: #EEF1F4; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span style="width: 18px; height: 2px; background: #0A1A2F; border-radius: 1px"></span><span style="width: 18px; height: 2px; background: #0A1A2F; border-radius: 1px"></span><span style="width: 18px; height: 2px; background: #0A1A2F; border-radius: 1px"></span></span><img src="../assets/img/logo_n.png" alt="Actalan" style="height: clamp(30px, 2.8vw, 36px); width: auto; display: block" width="900" height="371" decoding="async"></a>
+<nav aria-label="Navegação principal" class="hide-s" style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(10,26,47,0.08), 0 10px 28px rgba(10,26,47,0.09); display: flex; align-items: center; justify-content: center; gap: 0 11px; flex-wrap: wrap; min-height: 56px; box-sizing: border-box; padding: 0 12px; font-size: 14px; font-weight: 500">
+<style>.og-l img{transition:opacity .2s}.og-l:hover img{opacity:.62}.dd{position:relative;display:flex;align-items:center}.dd-b{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;gap:6px}.dd-b:hover{text-decoration:underline}.dd-m{display:none;position:absolute;z-index:30;top:100%;left:-18px;padding-top:10px}.dd-m>div{background:#FFFFFF;border-radius:16px;box-shadow:0 1px 2px rgba(10,26,47,0.08),0 14px 34px rgba(10,26,47,0.16);padding:10px 18px;min-width:240px;display:flex;flex-direction:column}.dd:hover .dd-m,.dd:focus-within .dd-m,.dd.open .dd-m{display:block}.dd:hover .dd-c,.dd.open .dd-c{transform:rotate(180deg)}.dd-c{display:inline-block;transition:transform .2s}</style>
+<div class="dd"><button type="button" class="dd-b" aria-expanded="false" aria-haspopup="true" style="display: flex; align-items: center; min-height: 44px">Especialidades <span class="dd-c" aria-hidden="true" style="font-size: 10px">▾</span></button>
+<div class="dd-m"><div>
+<a href="../pt/interpretacao-contabilistica.html" style="display: flex; align-items: center; min-height: 44px">Interpretação contabilística</a>
+<a href="../pt/core-banking.html" style="display: flex; align-items: center; min-height: 44px">Core banking</a>
+<a href="../pt/dados-ia.html" style="display: flex; align-items: center; min-height: 44px">Dados e IA</a>
+<a href="../pt/ia-seguranca-financeira.html" style="display: flex; align-items: center; min-height: 44px">IA e segurança financeira</a>
+<a href="../pt/actarule.html" style="display: flex; align-items: center; min-height: 44px">Actarule</a>
+<a href="../pt/consultoria-financeira.html" style="display: flex; align-items: center; min-height: 44px">Consultoria financeira</a>
+</div></div></div>
+<div class="dd"><button type="button" class="dd-b" aria-expanded="false" aria-haspopup="true" style="display: flex; align-items: center; min-height: 44px">Setores <span class="dd-c" aria-hidden="true" style="font-size: 10px">▾</span></button>
+<div class="dd-m"><div>
+<a href="../pt/banca.html" style="display: flex; align-items: center; min-height: 44px">Banca</a>
+<a href="../pt/financiamento-especializado.html" style="display: flex; align-items: center; min-height: 44px">Financiamento especializado</a>
+<a href="../pt/banca-privada.html" style="display: flex; align-items: center; min-height: 44px">Banca privada e gestão de ativos</a>
+<a href="../pt/seguros.html" style="display: flex; align-items: center; min-height: 44px">Seguros e proteção social</a>
+<a href="../pt/instituicoes-publicas.html" style="display: flex; align-items: center; min-height: 44px">Instituições financeiras públicas</a>
+</div></div></div>
+<a href="../pt/referencias.html" style="display: flex; align-items: center; min-height: 44px">Referências</a>
+<a href="../pt/roteiro-regulamentar.html" style="display: flex; align-items: center; min-height: 44px">Roteiro regulamentar</a>
+<a href="../pt/conviccoes.html" style="display: flex; align-items: center; min-height: 44px">Convicções</a>
+<a href="../pt/a-empresa.html" style="display: flex; align-items: center; min-height: 44px">A empresa</a>
+</nav>
+<div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(10,26,47,0.08), 0 10px 28px rgba(10,26,47,0.09); display: flex; align-items: center; gap: 0 14px; flex-wrap: wrap; min-height: 56px; box-sizing: border-box; padding: 0 8px 0 16px; font-size: 14.5px; font-weight: 500">
+<a href="../pt/ognosys.html" class="og-l" style="display: flex; align-items: center; min-height: 44px"><img src="../assets/img/og_logo_h.png" alt="Ognosys" style="height: 20px; width: auto; display: block" width="636" height="160" decoding="async"></a>
+<nav aria-label="Idioma" style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #4F5D6C">
+<a href="../architecture-ia-lcb-ft.html" hreflang="fr" lang="fr" style="display: flex; align-items: center; min-height: 44px">FR</a>
+<a href="../en/ai-aml-architecture.html" hreflang="en" lang="en" style="display: flex; align-items: center; min-height: 44px">EN</a>
+<a href="../pt/arquitetura-ia-bcft.html" hreflang="pt" lang="pt" aria-current="true" style="display: flex; align-items: center; min-height: 44px; color: #0A1A2F">PT</a>
+</nav>
+<a href="mailto:serge.ribeiro@actalan.com?subject=Contact%20site%20Actalan" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 8px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; text-align: center; max-width: 100%; background: #05F1A2; color: #0A1A2F; min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; white-space: nowrap">Falar com um sócio</a>
+</div>
+<a href="https://ui.boondmanager.com/?customerCode=actalan" target="_blank" rel="noopener" class="hide-s" style="position: absolute; top: 6px; right: 48px; display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4F5D6C; white-space: nowrap"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4.2"></circle><path d="M3.5 21c1.2-4.4 4.6-6.6 8.5-6.6s7.3 2.2 8.5 6.6"></path></svg>Área do consultor <span aria-hidden="true">↗</span></a>
+</header>
+<main id="contenu-principal" tabindex="-1">
+
+<style>
+.ar-w{max-width:1344px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,3.4vw,48px)}
+.ar-l{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#007550}
+.ar-h2{margin:0;font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.05;letter-spacing:-.022em;text-wrap:balance}
+.ar-lead{margin:0;max-width:820px;font-size:19px;line-height:1.5;color:#2B3A4B}
+.ar-or{border-radius:28px;background:#F4F6F8;box-sizing:border-box;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:22px}
+.ar-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.ar-q{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ar-q label{font-size:14px;font-weight:600;color:#0A1A2F}
+.ar-q select{font:inherit;font-size:16px;color:#0A1A2F;background:#FFFFFF;border:1px solid #C9D3DE;border-radius:12px;padding:11px 12px;min-height:48px;width:100%;box-sizing:border-box}
+.ar-q select:focus{outline:2px solid #007550;outline-offset:1px}
+.ar-res{border-radius:20px;background:#FFFFFF;border:1px solid #D5DCE4;box-sizing:border-box;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 36px}
+.ar-res[hidden]{display:none}
+.ar-strates{display:flex;flex-direction:column;gap:8px}
+.ar-strate{display:flex;align-items:center;gap:12px;border-radius:12px;border:1px dashed #C9D3DE;padding:12px 14px;font-size:14.5px;color:#8FA0B3;transition:background .25s,color .25s,border-color .25s}
+.ar-strate b{font-weight:600}
+.ar-strate i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#EEF1F4;font-size:12.5px;font-weight:700;color:#8FA0B3}
+.ar-strate.on{border-style:solid;border-color:#007550;background:#E3FBF1;color:#0A1A2F}
+.ar-strate.on i{background:#007550;color:#FFFFFF}
+.ar-txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ar-txt p{margin:0;font-size:16px;line-height:1.55;color:#2B3A4B}
+.ar-txt .k{font-weight:600;color:#0A1A2F}
+.ar-fams{display:flex;flex-wrap:wrap;gap:8px}
+.ar-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;text-decoration:none}
+.ar-badge.r{background:#007550;color:#FFFFFF}
+.ar-badge.c{background:#0A1A2F;color:#FFFFFF}
+.ar-badge:hover{text-decoration:underline}
+.ar-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ar-btn{appearance:none;border:1px solid #C9D3DE;background:#FFFFFF;border-radius:12px;min-height:44px;padding:8px 16px;font:inherit;font-size:13.5px;font-weight:600;color:#0A1A2F;cursor:pointer}
+.ar-btn.p{background:#05F1A2;border-color:#05F1A2;letter-spacing:.06em;text-transform:uppercase}
+.ar-ok{font-size:13.5px;color:#006647;font-weight:600}
+.ar-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.ar-card{border-radius:20px;border:1px solid #D5DCE4;background:#FFFFFF;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px;transition:border-color .25s,box-shadow .25s}
+.ar-card.r{border:2px solid #007550;box-shadow:0 10px 28px rgba(10,26,47,.08)}
+.ar-card.c{border:2px solid #0A1A2F}
+.ar-card h3{margin:0;font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:25px;line-height:1.2}
+.ar-card .tag{align-self:flex-start;display:none;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ar-card.r .tag.r{display:inline-flex;background:#007550;color:#FFFFFF}
+.ar-card.c .tag.c{display:inline-flex;background:#0A1A2F;color:#FFFFFF}
+.ar-card dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.ar-card dt{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4F5D6C}
+.ar-card dd{margin:2px 0 0;font-size:15.5px;line-height:1.5;color:#2B3A4B}
+.ar-mx{width:100%;border-collapse:separate;border-spacing:0;min-width:760px;font-size:15px}
+.ar-mx th,.ar-mx td{padding:12px 12px;border-bottom:1px solid #E3E8EE;text-align:left;vertical-align:top}
+.ar-mx thead th{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4F5D6C;border-bottom:2px solid #0A1A2F}
+.ar-mx tbody th{font-weight:600;color:#0A1A2F}
+.ar-mx tr.r th,.ar-mx tr.r td{background:#E3FBF1}
+.ar-mx tr.c th,.ar-mx tr.c td{background:#EEF1F4}
+.ar-pt{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ar-pt i{width:10px;height:10px;border-radius:50%;flex:none}
+.ar-pt.o i{background:#007550}.ar-pt.p i{background:#05F1A2;box-shadow:inset 0 0 0 2px #007550;background:transparent}.ar-pt.n i{background:#C9D3DE}.ar-pt.s i{background:#9FB0C2}
+.ar-scroll{overflow-x:auto}
+.ar-hint{display:none;font-size:13px;color:#4F5D6C;margin-top:8px}
+.ar-offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.ar-offre{border-radius:20px;background:#0A1A2F;color:#FFFFFF;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;gap:10px}
+.ar-offre b{font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:24px;line-height:1.2}
+.ar-offre p{margin:0;font-size:15.5px;line-height:1.5;color:#D7DEE6}
+.ar-offre a{margin-top:auto;padding-top:8px;color:#05F1A2;font-size:13.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
+@media (max-width:860px){.ar-res{grid-template-columns:1fr}.ar-hint{display:block}}
+</style>
+
+<section class="ar-w" style="padding-top: 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<a href="ia-seguranca-financeira.html" class="up" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4F5D6C"><span aria-hidden="true">←</span> IA e segurança financeira · Arquitetura</a>
+<h1 class="up" style="animation-delay: 0.12s; margin: 0; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.03; letter-spacing: -0.026em; text-wrap: balance; max-width: 1000px">IA e BC/FT: <span style="font-style: italic; color: #007550">que arquitetura para o seu dispositivo?</span></h1>
+<p class="ar-lead">As soluções do mercado não são equivalentes entre si: desempenham papéis diferentes, muitas vezes complementares. Três perguntas para identificar as famílias adequadas à sua instituição e, depois, o detalhe de cada uma.</p>
+</section>
+
+<section class="ar-w" id="orientateur" style="padding-top: 40px">
+<div class="ar-or">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="ar-l">Orientador</span><span style="font-family: Newsreader, Georgia, serif; font-size: 28px; line-height: 1.15">Três perguntas, uma primeira orientação.</span></div>
+<div class="ar-qs">
+<div class="ar-q"><label for="ar-profil">A sua instituição</label><select id="ar-profil"><option value="">Escolher…</option><option value="t1">Banco universal ou de financiamento e investimento</option><option value="det">Banco de retalho, instituição de pagamento, neobanco</option><option value="mid">Instituição especializada (factoring, locação financeira, banca privada, gestão de ativos)</option></select></div>
+<div class="ar-q"><label for="ar-prio">A sua prioridade antes de julho de 2027</label><select id="ar-prio"><option value="">Escolher…</option><option value="fp">Reduzir os falsos positivos e absorver o stock de alertas</option><option value="res">Detetar redes ocultas (mulas, sociedades de fachada, conluio)</option><option value="conf">Demonstrar o domínio do dispositivo (auditoria das regras, teste abaixo do limiar)</option><option value="inv">Acelerar a investigação dos analistas</option></select></div>
+<div class="ar-q"><label for="ar-sys">A sua restrição de sistema de informação</label><select id="ar-sys"><option value="">Escolher…</option><option value="ov">Manter a ferramenta de alertas atual</option><option value="ref">Reformular todo o dispositivo</option><option value="souv">Dados alojados na instituição ou numa cloud europeia dedicada</option></select></div>
+</div>
+<div class="ar-res" id="ar-res" hidden aria-live="polite">
+<div class="ar-strates" aria-label="Camadas a ativar">
+<div class="ar-strate" data-s="1"><i>1</i><span><b>Dados e resolução de entidades</b> · ligar clientes, contas, terceiros</span></div>
+<div class="ar-strate" data-s="2"><i>2</i><span><b>Regras e gestão de alertas</b> · a base da deteção</span></div>
+<div class="ar-strate" data-s="3"><i>3</i><span><b>Pontuação e grafo</b> · priorizar, ver as redes</span></div>
+<div class="ar-strate" data-s="4"><i>4</i><span><b>Apoio ao analista</b> · síntese e redação, validadas por uma pessoa</span></div>
+</div>
+<div class="ar-txt">
+<p id="ar-pourquoi"></p>
+<p id="ar-piege"></p>
+<p id="ar-jalon"></p>
+<div class="ar-fams" id="ar-fams"></div>
+<div class="ar-act"><button type="button" class="ar-btn p" id="ar-copier">Copiar a síntese</button><button type="button" class="ar-btn" id="ar-raz">Recomeçar</button><span class="ar-ok" id="ar-ok" role="status"></span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13.5px; color: #4F5D6C">Orientação indicativa, calculada no seu navegador; nada é guardado nem transmitido.</p>
+</div>
+</section>
+
+<section class="ar-w" id="familles" style="padding-top: clamp(64px, 7vw, 104px)">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 860px"><span class="ar-l">As famílias de soluções</span><h2 class="ar-h2">Cinco papéis, <span style="font-style: italic; color: #007550">não cinco produtos equivalentes.</span></h2></div>
+<div class="ar-cards" style="margin-top: 36px" id="ar-cartes"></div>
+</section>
+
+<section class="ar-w" id="couverture" style="padding-top: clamp(64px, 7vw, 104px)">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 860px"><span class="ar-l">Cobertura</span><h2 class="ar-h2">O que cobre <span style="font-style: italic; color: #007550">cada família.</span></h2></div>
+<div class="ar-scroll" style="margin-top: 32px"><table class="ar-mx" id="ar-mx"></table></div>
+<p class="ar-hint">Deslize a tabela para a esquerda para a ver por inteiro.</p>
+<p style="margin: 16px 0 0; font-size: 14px; color: #4F5D6C; max-width: 900px"><span class="ar-pt o"><i></i>Sim</span> · <span class="ar-pt p"><i></i>Parcial ou específico</span> · <span class="ar-pt s"><i></i>Consoante a oferta</span> · <span class="ar-pt n"><i></i>Não</span>. Cobertura típica de uma família; cada solução verifica-se com base em documentação.</p>
+</section>
+
+<section class="ar-w" id="accompagnement" style="padding-top: clamp(64px, 7vw, 104px)">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 860px"><span class="ar-l">Com a Actalan</span><h2 class="ar-h2">Escolher com base em factos, <span style="font-style: italic; color: #007550">não numa demonstração comercial.</span></h2></div>
+<div class="ar-offres" style="margin-top: 36px">
+<div class="ar-offre"><b>Ver a abordagem</b><p>O demonstrador mostra, em dois casos fictícios, o que as regras baseadas em limiares não veem e o que o grafo revela.</p><a href="fincrime-lab.html">Experimentar o demonstrador</a></div>
+<div class="ar-offre"><b>Medir com os seus dados</b><p>O Diagnóstico Flash BC/FT: qualidade dos dados, auditoria das regras, teste abaixo do limiar, em dez dias e fora do ambiente de produção.</p><a href="../diagnostic-amlr-amla.html#diagnostic-flash">O Diagnóstico Flash (em francês)</a></div>
+<div class="ar-offre"><b>Escolher e implementar</b><p>Escolha da solução, especificações, testes de aceitação e calibração, para manter um volume de alertas comportável.</p><a href="ia-seguranca-financeira.html#offre-lcb-ft">A nossa oferta BC/FT</a></div>
+</div>
+<p style="margin: 22px 0 0; font-size: 14px; line-height: 1.55; color: #4F5D6C; max-width: 900px">Comparação por famílias elaborada pela Actalan a partir da documentação pública das soluções do mercado, a título indicativo. A Actalan não revende nenhuma licença de fornecedores de soluções BC/FT e não tem qualquer ligação de capital a um fornecedor.</p>
+</section>
+
+<section id="contact" class="ar-w" style="padding-top: clamp(64px, 7vw, 104px)">
+<div style="border-radius: 28px; background: #0A1A2F; color: #FFFFFF; box-sizing: border-box; padding: clamp(36px, 5vw, 80px) clamp(24px, 4vw, 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<h2 style="margin: 0; max-width: 900px; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -0.024em; text-wrap: balance">Falemos da <span style="font-style: italic; color: #9BF8D9">sua arquitetura.</span></h2>
+<a href="mailto:serge.ribeiro@actalan.com?subject=Projet%20%3A%20Arquitetura%20IA%20BCFT" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 8px 22px; border-radius: 12px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; max-width: 100%; background: #05F1A2; color: #0A1A2F">Falar com um sócio <span aria-hidden="true" class="ar">→</span></a>
+</div>
+</section>
+
+<script>
+(function () {
+  // ── Données : cinq familles d'architecture (aucun éditeur nommé) ──
+  var FAMILLES = [
+    { id: 'suite', nom: 'Suíte de conformidade integrada',
+      role: 'Regras, pontuação, filtragem de listas, gestão de alertas e comunicações numa mesma ferramenta.',
+      fort: 'Cobertura de ponta a ponta e uma única ferramenta a apresentar ao controlo interno e ao supervisor.',
+      attention: 'Projetos de integração e de evolução pesados; parametrização e modelos a governar de perto; dependência de um fornecedor.',
+      pour: 'Grandes grupos bancários, muitas vezes presentes em vários países.',
+      horizon: 'Projeto longo: vários trimestres, no mínimo.',
+      couv: ['o', 'o', 'o', 'p', 's'] },
+    { id: 'graphe', nom: 'Camada de resolução de entidades e de grafo',
+      role: 'Ligar dados dispersos (clientes, fluxos, beneficiários efetivos, registos, rastos digitais) para fazer surgir as redes.',
+      fort: 'Deteta esquemas complexos: sociedades de fachada, redes de mulas, conluios.',
+      attention: 'Exige dados de origem de qualidade e trabalho de engenharia; acrescenta-se à ferramenta de alertas existente, em vez de a substituir.',
+      pour: 'Bancos de financiamento e investimento, banca de empresas, grandes grupos.',
+      horizon: 'Projeto médio a longo, consoante o estado dos dados.',
+      couv: ['p', 'n', 'o', 'o', 's'] },
+    { id: 'tempsreel', nom: 'Plataforma em tempo real de fraude e BC/FT',
+      role: 'Pontuação e decisão em poucos instantes, para a fraude nos pagamentos e o combate ao branqueamento em conjunto.',
+      fort: 'Baixa latência adequada às transferências imediatas; sinais partilhados entre fraude e conformidade.',
+      attention: 'Concebida sobretudo para pagamentos em massa; menos adequada aos esquemas empresariais ou de banca privada.',
+      pour: 'Bancos de retalho com grande volume, instituições de pagamento, neobancos.',
+      horizon: 'Projeto médio.',
+      couv: ['o', 'o', 'o', 'p', 's'] },
+    { id: 'score', nom: 'Motor de pontuação de risco de cliente na cloud',
+      role: 'Uma pontuação de risco por cliente, calculada em grande escala por um serviço gerido, em complemento dos alertas.',
+      fort: 'Uma pontuação explicável sem ter de operar internamente a infraestrutura dos modelos.',
+      attention: 'Não fornece gestão de alertas nem filtragem de listas; exige um histórico limpo e casos passados em número suficiente; alojamento em cloud pública a validar (DORA, dados de clientes).',
+      pour: 'Grandes instituições que já recorrem à cloud pública.',
+      horizon: 'Projeto médio, se os dados estiverem prontos.',
+      couv: ['n', 'n', 'o', 'p', 's'] },
+    { id: 'surcouche', nom: 'Ferramentas específicas em camada complementar',
+      role: 'Ferramentas fora de produção ou ao lado do existente: auditoria das regras, teste abaixo do limiar, explorador de grafo, apoio à redação.',
+      fort: 'Implementação rápida sem substituir o existente; dados mantidos na instituição; custo proporcionado.',
+      attention: 'Não substitui uma filtragem de listas em tempo real nem uma base operada dia e noite; complementa um dispositivo.',
+      pour: 'Instituições especializadas, ou equipas de auditoria e de validação de modelos de um grande grupo.',
+      horizon: 'Projeto curto: algumas semanas.',
+      couv: ['p', 'n', 'p', 'p', 'o'] }
+  ];
+  var BRIQUES = ['Regras e gestão de alertas', 'Filtragem em tempo real', 'Pontuação por aprendizagem automática', 'Grafo e resolução de entidades', 'Apoio à redação'];
+  var LIB = { o: 'Sim', p: 'Parcial', n: 'Não', s: 'Consoante a oferta' };
+  var STRATES = { suite: [2], graphe: [1, 3], tempsreel: [2, 3], score: [3], surcouche: [3, 4] };
+
+  // ── Pondérations transparentes : profil, priorité, contrainte ──
+  var POIDS = {
+    t1:   { suite: 3, graphe: 3, tempsreel: 1, score: 2, surcouche: 1 },
+    det:  { suite: 2, graphe: 1, tempsreel: 4, score: 2, surcouche: 1 },
+    mid:  { suite: -2, graphe: 1, tempsreel: -2, score: -3, surcouche: 3 },
+    fp:   { suite: 1, graphe: 1, tempsreel: 1, score: 3, surcouche: 2 },
+    res:  { suite: 1, graphe: 3, tempsreel: 1, score: 1, surcouche: 2 },
+    conf: { suite: 1, graphe: 0, tempsreel: 0, score: 0, surcouche: 3 },
+    inv:  { suite: 1, graphe: 2, tempsreel: 0, score: 0, surcouche: 2 },
+    ov:   { suite: -3, graphe: 2, tempsreel: -1, score: 1, surcouche: 2 },
+    ref:  { suite: 3, graphe: 0, tempsreel: 2, score: 0, surcouche: -1 },
+    souv: { suite: 0, graphe: 0, tempsreel: 0, score: -99, surcouche: 2 }
+  };
+  var TXT = {
+    t1: 'Para um grande grupo, a dificuldade está menos na deteção do que na coerência entre entidades e no volume de alertas.',
+    det: 'Com volumes de pagamentos elevados e transferências imediatas, a rapidez de decisão conta tanto como a qualidade da pontuação.',
+    mid: 'Para uma instituição especializada, uma suíte completa é muitas vezes desproporcionada: ferramentas específicas cobrem o essencial.',
+    fp: 'Reduzir os falsos positivos passa primeiro por medir o ruído, regra a regra, antes de acrescentar uma pontuação.',
+    res: 'As redes tornam-se visíveis quando se ligam os dados: telefones, moradas, dispositivos, beneficiários efetivos.',
+    conf: 'Demonstrar o domínio é poder mostrar porque existe cada regra e o que passa abaixo dos limiares.',
+    inv: 'A investigação ganha tempo quando os factos são reunidos e citados; a decisão continua a ser do analista.',
+    pov: 'Armadilha a evitar: substituir a ferramenta de alertas mesmo antes de 10 de julho de 2027, data de aplicação do regulamento AMLR; um projeto longo no pior momento.',
+    pref: 'Armadilha a evitar: migrar as regras tal como estão; o ruído muda de ferramenta sem diminuir.',
+    psouv: 'Armadilha a evitar: um serviço de pontuação em cloud pública pressupõe um alojamento e uma subcontratação a validar (DORA, dados de clientes); fica aqui excluído.',
+    jfp: 'Primeiro marco: uma auditoria das regras sobre o seu histórico, para quantificar o ruído evitável.',
+    jres: 'Primeiro marco: um teste de resolução de entidades sobre um extrato (telefones, moradas, beneficiários efetivos).',
+    jconf: 'Primeiro marco: um teste abaixo do limiar documentado e uma análise de desvios face ao regulamento.',
+    jinv: 'Primeiro marco: um piloto de apoio à redação sobre processos encerrados, com validação humana.'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = { profil: $('ar-profil'), prio: $('ar-prio'), sys: $('ar-sys') };
+
+  function echappe(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  function dessinerCartes(marques) {
+    $('ar-cartes').innerHTML = FAMILLES.map(function (f) {
+      var m = marques[f.id] || '';
+      return '<article class="ar-card ' + m + '" id="fam-' + f.id + '"><span class="tag r">Adequada em primeiro lugar</span><span class="tag c">Em complemento</span>' +
+        '<h3>' + echappe(f.nom) + '</h3><dl>' +
+        '<div><dt>Papel</dt><dd>' + echappe(f.role) + '</dd></div>' +
+        '<div><dt>Ponto forte</dt><dd>' + echappe(f.fort) + '</dd></div>' +
+        '<div><dt>Pontos de atenção</dt><dd>' + echappe(f.attention) + '</dd></div>' +
+        '<div><dt>Para quem</dt><dd>' + echappe(f.pour) + '</dd></div>' +
+        '<div><dt>Implementação</dt><dd>' + echappe(f.horizon) + '</dd></div></dl></article>';
+    }).join('');
+    $('ar-mx').innerHTML = '<thead><tr><th scope="col">Família</th>' + BRIQUES.map(function (b) { return '<th scope="col">' + echappe(b) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      FAMILLES.map(function (f) {
+        return '<tr class="' + (marques[f.id] || '') + '"><th scope="row">' + echappe(f.nom) + '</th>' +
+          f.couv.map(function (c) { return '<td><span class="ar-pt ' + c + '"><i></i>' + LIB[c] + '</span></td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+  }
+
+  /** Classement déterministe : somme des poids ; 1 famille « adaptée en premier », 1 à 2 « en complément ». */
+  function orienter(profil, prio, sys) {
+    var sc = FAMILLES.map(function (f) { return { f: f, s: POIDS[profil][f.id] + POIDS[prio][f.id] + POIDS[sys][f.id] }; })
+      .filter(function (x) { return x.s > -50; })
+      .sort(function (a, b) { return b.s - a.s || FAMILLES.indexOf(a.f) - FAMILLES.indexOf(b.f); });
+    var top = sc[0], comp = sc.slice(1).filter(function (x) { return x.s >= top.s - 3; }).slice(0, 2);
+    if (!comp.length) comp = [sc[1]];
+    return { premier: top.f, complements: comp.map(function (x) { return x.f; }) };
+  }
+
+  var derniere = '';
+  function maj() {
+    var p = sel.profil.value, q = sel.prio.value, s = sel.sys.value;
+    if (!p || !q || !s) { $('ar-res').hidden = true; dessinerCartes({}); return; }
+    var r = orienter(p, q, s), marques = {};
+    marques[r.premier.id] = 'r'; r.complements.forEach(function (f) { marques[f.id] = 'c'; });
+    var actives = {};
+    [r.premier].concat(r.complements).forEach(function (f) { STRATES[f.id].forEach(function (n) { actives[n] = true; }); });
+    if (q === 'inv') actives[4] = true;
+    if (q === 'res') actives[1] = true;
+    document.querySelectorAll('.ar-strate').forEach(function (e) { e.classList.toggle('on', !!actives[e.getAttribute('data-s')]); });
+    $('ar-pourquoi').innerHTML = '<span class="k">Porquê: </span>' + echappe(TXT[p] + ' ' + TXT[q]);
+    $('ar-piege').textContent = TXT['p' + s];
+    $('ar-jalon').textContent = TXT['j' + q];
+    $('ar-fams').innerHTML = '<a class="ar-badge r" href="#fam-' + r.premier.id + '">Adequada em primeiro lugar · ' + echappe(r.premier.nom) + '</a>' +
+      r.complements.map(function (f) { return '<a class="ar-badge c" href="#fam-' + f.id + '">Em complemento · ' + echappe(f.nom) + '</a>'; }).join('');
+    $('ar-res').hidden = false; $('ar-ok').textContent = '';
+    dessinerCartes(marques);
+    derniere = ['Orientação de arquitetura de IA para o BC/FT (actalan.com, indicativa)',
+      'Instituição: ' + sel.profil.options[sel.profil.selectedIndex].text,
+      'Prioridade: ' + sel.prio.options[sel.prio.selectedIndex].text,
+      'Restrição: ' + sel.sys.options[sel.sys.selectedIndex].text, '',
+      'Adequada em primeiro lugar: ' + r.premier.nom,
+      'Em complemento: ' + r.complements.map(function (f) { return f.nom; }).join('; '), '',
+      TXT[p] + ' ' + TXT[q], TXT['p' + s], TXT['j' + q], '', location.href.split('#')[0]].join('\n');
+  }
+
+  [sel.profil, sel.prio, sel.sys].forEach(function (e) { e.addEventListener('change', maj); });
+  $('ar-raz').addEventListener('click', function () { sel.profil.value = sel.prio.value = sel.sys.value = ''; maj(); sel.profil.focus(); });
+  $('ar-copier').addEventListener('click', function () {
+    var ok = function () { $('ar-ok').textContent = 'Síntese copiada.'; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(derniere).then(ok, function () { $('ar-ok').textContent = 'Não é possível copiar neste navegador.'; });
+    else { var t = document.createElement('textarea'); t.value = derniere; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+  });
+  maj();
+})();
+</script>
+
+</main>
+<footer style="max-width: 1344px; margin: 0 auto; box-sizing: border-box; padding: 48px clamp(20px, 3.4vw, 48px) 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #4F5D6C">
+<img src="../assets/img/logo_n.png" alt="Actalan" style="height: 24px; width: auto; display: block" width="900" height="371" loading="lazy" decoding="async">
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 0 28px">
+<a href="../pt/index.html#expertises" style="display: flex; align-items: center; min-height: 44px">Especialidades</a>
+<a href="../pt/referencias.html" style="display: flex; align-items: center; min-height: 44px">Referências</a>
+<a href="../pt/roteiro-regulamentar.html" style="display: flex; align-items: center; min-height: 44px">Roteiro regulamentar</a>
+<a href="../diagnostics.html" data-dg-foot style="display: flex; align-items: center; min-height: 44px">Diagnósticos</a>
+<a href="../pt/conviccoes.html" style="display: flex; align-items: center; min-height: 44px">As nossas convicções</a>
+<a href="../pt/a-empresa.html" style="display: flex; align-items: center; min-height: 44px">A empresa</a>
+<a href="../pt/carreiras.html" style="display: flex; align-items: center; min-height: 44px">Carreiras</a>
+<a href="https://ui.boondmanager.com/?customerCode=actalan" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 44px">Área do consultor</a>
+<a href="https://www.linkedin.com/company/actalan/" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 44px">LinkedIn</a>
+<a href="../pt/informacao-legal.html" style="display: flex; align-items: center; min-height: 44px">Informação legal</a>
+</nav>
+<span>FR · EN · PT</span>
+<span>© 2026 Actalan</span>
+</footer>
+
+</div>
+</div>
+
+<div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+<div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px">
+<img src="../assets/img/logo_n.png" alt="Actalan" style="height:30px;width:auto;display:block" width="900" height="371" loading="lazy" decoding="async">
+<button type="button" data-close aria-label="Fermer le menu">×</button>
+</div>
+<div data-menu-lang="pt" style="display:flex;flex-direction:column"><a class="mi" href="../pt/index.html">Início</a><a class="mi" href="../pt/interpretacao-contabilistica.html">Interpretação contabilística</a><a class="mi" href="../pt/core-banking.html">Core banking</a><a class="mi" href="../pt/dados-ia.html">Dados e IA</a><a class="mi" href="../pt/ia-seguranca-financeira.html">IA e segurança financeira</a><a class="mi" href="../pt/actarule.html">Actarule</a><a class="mi" href="../pt/consultoria-financeira.html">Consultoria financeira</a><a class="mi" href="../pt/ognosys.html">Ognosys</a><a class="mi" href="../pt/a-empresa.html">A empresa e carreiras</a><a class="mi" href="../pt/carreiras.html">Carreiras</a><a class="mi" href="../pt/referencias.html">Referências</a><a class="mi" href="../pt/conviccoes.html">As nossas convicções</a><a class="mi" href="../pt/roteiro-regulamentar.html">Roteiro regulamentar</a><a class="mi" data-dg-menu href="../diagnostics.html">Diagnósticos</a><a class="mi" href="../pt/banca.html">Banca</a><a class="mi" href="../pt/financiamento-especializado.html">Financiamento especializado</a><a class="mi" href="../pt/banca-privada.html">Banca privada e gestão de ativos</a><a class="mi" href="../pt/instituicoes-publicas.html">Instituições financeiras públicas</a><a class="mi" href="../pt/seguros.html">Seguros e proteção social</a><a class="mi" href="https://ui.boondmanager.com/?customerCode=actalan" target="_blank" rel="noopener">Área do consultor <span aria-hidden="true" style="font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:20px">↗</span></a><a href="mailto:serge.ribeiro@actalan.com?subject=Contact%20site%20Actalan" style="margin-top:28px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:12px;background:#05F1A2;color:#0A1A2F;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Falar com um sócio <span aria-hidden="true">→</span></a></div>
+</div>
+</div>
+<script src="../assets/site.js" defer></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8610de99f9464a0980f2719b00d64016"}'></script>
+</body>
+</html>
