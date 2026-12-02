@@ -195,9 +195,11 @@
   });
 })();
 
-/* Formulaire de contact (fenêtre) : remplace le courriel des boutons « Parler à un associé ».
+/* Formulaire de contact (fenêtre) : ouvert par les boutons « Parler à un associé ».
+   Un bouton est un lien <a href="#ecrire" data-ct="Sujet"> : aucune adresse de courriel dans les pages.
+   (Ancien format, encore compris : un lien mailto: vers l'adresse du cabinet.)
    Les demandes partent vers le CRM d'Actalan (app.actalan.com), jamais vers un service tiers.
-   Sans JavaScript, ou si l'envoi échoue, le lien de courriel reste disponible. */
+   Si l'envoi échoue, un lien de courriel est proposé dans la fenêtre. */
 (function () {
   var MAIL = 'serge.ribeiro@actalan.com';
   var API = 'https://app.actalan.com/api/public/demandes-site';
@@ -281,11 +283,16 @@
     return sujet && !/contact site/i.test(sujet) ? 'AUTRE' : 'MISSION';
   }
 
+  function sujetDe(lien) {
+    if (!lien) return '';
+    if (lien.hasAttribute('data-ct')) return lien.getAttribute('data-ct') || '';
+    try { return decodeURIComponent(((lien.getAttribute('href') || '').split('subject=')[1] || '').split('&')[0]); } catch (e) { return ''; }
+  }
+
   function ouvrir(lien) {
     if (!dlg) construire();
     dernierLien = lien;
-    var sujet = '';
-    try { sujet = decodeURIComponent((lien.getAttribute('href').split('subject=')[1] || '').split('&')[0]); } catch (e) { sujet = ''; }
+    var sujet = sujetDe(lien);
     form.reset();
     form.querySelector('.ct-statut').textContent = '';
     form.querySelectorAll('.ct-err').forEach(function (x) { x.textContent = ''; });
@@ -312,7 +319,8 @@
   function erreur(nom, txt) { var e = document.getElementById('ct-' + nom + '-err'); if (e) e.textContent = txt; }
 
   function lienMail() {
-    var a = el('a', { href: (dernierLien && dernierLien.getAttribute('href')) || 'mailto:' + MAIL, text: MAIL });
+    var sujet = sujetDe(dernierLien);
+    var a = el('a', { href: 'mailto:' + MAIL + (sujet ? '?subject=' + encodeURIComponent(sujet) : ''), text: MAIL });
     a.setAttribute('data-ct-direct', '');
     return a;
   }
@@ -359,7 +367,7 @@
 
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest('a[href^="mailto:' + MAIL + '"]');
+    var a = e.target.closest && e.target.closest('a[data-ct], a[href^="mailto:' + MAIL + '"]');
     // data-act : lien de courriel pré-rempli par un diagnostic (résultat dans le corps du courriel), laissé tel quel.
     if (!a || a.hasAttribute('data-ct-direct') || a.hasAttribute('data-act')) return;
     e.preventDefault();
