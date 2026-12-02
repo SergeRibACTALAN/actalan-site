@@ -1,9 +1,74 @@
 (function () {
   var menu = document.getElementById('menu');
+  var retour = null;
   function closeDd(except) {
     document.querySelectorAll('.dd.open').forEach(function (d) {
       if (d !== except) { d.classList.remove('open'); d.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); }
     });
+  }
+  function basculer(b, ouvert) {
+    b.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !ouvert;
+  }
+  /* Menu mobile : menu.py produit une liste plate (rubriques en <span>, pages en .mi).
+     On la range ici en rubriques dépliables, on signale la page en cours (rubrique ouverte),
+     et on place en tête le bouton de contact et les langues. */
+  function preparer() {
+    var liste = menu && menu.querySelector('[data-menu-lang]');
+    if (!liste || liste.getAttribute('data-pret')) return;
+    liste.setAttribute('data-pret', '1');
+    var contact = liste.querySelector('a[data-ct]');
+    var groupe = null, n = 0;
+    Array.prototype.slice.call(liste.children).forEach(function (el) {
+      if (el.tagName === 'SPAN') {
+        n++;
+        var g = document.createElement('div'), b = document.createElement('button'), l = document.createElement('div');
+        g.className = 'mg';
+        b.type = 'button'; b.className = 'mg-b';
+        b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'mg-' + n);
+        b.appendChild(document.createElement('span')).textContent = el.textContent;
+        b.appendChild(document.createElement('span')).className = 'mg-c';
+        b.lastChild.setAttribute('aria-hidden', 'true');
+        l.className = 'mg-l'; l.id = 'mg-' + n; l.hidden = true;
+        g.appendChild(b); g.appendChild(l);
+        liste.replaceChild(g, el); groupe = l; return;
+      }
+      if (groupe && el !== contact && el.classList.contains('mi')) groupe.appendChild(el);
+    });
+    var ici = location.pathname.replace(/index\.html$/, '');
+    liste.querySelectorAll('a.mi').forEach(function (a) {
+      if (a.host !== location.host || a.hash || a.pathname.replace(/index\.html$/, '') !== ici) return;
+      a.setAttribute('aria-current', 'page');
+      var l = a.closest('.mg-l');
+      if (l) basculer(l.previousElementSibling, true);
+    });
+    var tete = document.createElement('div');
+    tete.className = 'mt';
+    if (contact) tete.appendChild(contact);
+    var langue = document.querySelector('header a[hreflang]');
+    if (langue) {
+      var nav = langue.parentNode.cloneNode(true);
+      nav.removeAttribute('style'); nav.className = 'ml';
+      nav.querySelectorAll('[style]').forEach(function (x) { x.removeAttribute('style'); });
+      tete.appendChild(nav);
+    }
+    liste.insertBefore(tete, liste.firstChild);
+  }
+  function focusables() {
+    return Array.prototype.filter.call(menu.querySelectorAll('a[href],button'), function (x) { return x.offsetParent !== null; });
+  }
+  function ouvrir() {
+    preparer();
+    retour = document.activeElement;
+    menu.hidden = false; menu.scrollTop = 0;
+    var x = menu.querySelector('[data-close]');
+    if (x) x.focus();
+  }
+  function fermer() {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    if (retour && retour.focus) retour.focus();
+    retour = null;
   }
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -11,13 +76,27 @@
     var b = t.closest('.dd-b');
     closeDd(b ? b.parentNode : null);
     if (b) { var o = b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }
-    if (t.closest('[data-burger]')) { e.preventDefault(); menu.hidden = false; menu.scrollTop = 0; return; }
-    if (t.closest('[data-close]') || (t.closest('#menu a'))) { menu.hidden = true; }
+    var g = t.closest('.mg-b');
+    if (g) { basculer(g, g.getAttribute('aria-expanded') !== 'true'); return; }
+    if (t.closest('[data-burger]')) { e.preventDefault(); ouvrir(); return; }
+    if (t.closest('[data-close]') || (t.closest('#menu a'))) { retour = null; fermer(); }
   });
   document.addEventListener('keydown', function (e) {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-burger]')) { e.preventDefault(); menu.hidden = false; }
-    if (e.key === 'Escape') { menu.hidden = true; closeDd(null); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-burger]')) { e.preventDefault(); ouvrir(); return; }
+    if (e.key === 'Escape') { fermer(); closeDd(null); }
+    if (e.key === 'Tab' && menu && !menu.hidden) {
+      var f = focusables(); if (!f.length) return;
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
   });
+  /* En-tête collant (moins de 1280 px) : fine ombre dès qu'on a défilé */
+  var bg = document.querySelector('[data-burger]'), hd = bg && bg.closest('header');
+  if (hd) {
+    var ombre = function () { hd.classList.toggle('hd-ombre', window.scrollY > 8); };
+    window.addEventListener('scroll', ombre, { passive: true }); ombre();
+  }
 })();
 /* Animations et interactions communes au prototype et au site de production :
    apparition au defilement, compteurs, comptes a rebours, bandeau des echeances, feuille de route, fiches echeance. */
