@@ -343,3 +343,11 @@ header>div:has(>.og-l) a[data-ct]{padding:0 16px!important;min-height:44px!impor
 .ct-box{max-height:100vh;max-height:100dvh;height:100%;border-radius:0!important}
 .ct-actions{position:sticky;bottom:-20px;background:#FFFFFF;margin:0 -18px -20px;padding:12px 18px 20px;box-shadow:0 -1px 0 #D5DCE4}
 }
+/* Bandeau d'appel vers les diagnostics, placé sur les autres pages */
+.dg-band{max-width:1344px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,6vw,88px) clamp(20px,3.4vw,48px) 0}
+.dg-band>div{background:#0A1A2F;color:#fff;border-radius:28px;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;justify-content:space-between}
+.dg-band h2{margin:0;font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1.08;letter-spacing:-.02em;max-width:720px;text-wrap:balance}
+.dg-band h2 em{font-style:italic;color:#05F1A2}
+.dg-band p{margin:12px 0 0;max-width:640px;font-size:17px;line-height:1.5;color:#C9D3DD}
+.dg-band .e{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#05F1A2;margin-bottom:14px}
+@media print{.dg-band{display:none!important}}
