@@ -330,7 +330,7 @@
     }
   }[lang];
   var LAB = T.LAB, DESC = T.DESC, PROF = T.PROF;
-  var MAIL = 'serge.ribeiro@actalan.com';
+  var MAIL = 'operations@actalan.com';
 
   /* Première lettre en minuscule pour enchaîner après « … peut révéler : », sauf si le texte commence par un sigle (SI, IA, KYC…). */
   function minuscule(s) { return /^[A-ZÀ-Ý][A-Z0-9À-Ý]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }

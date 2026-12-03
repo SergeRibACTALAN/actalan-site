@@ -280,7 +280,7 @@
    Les demandes partent vers le CRM d'Actalan (app.actalan.com), jamais vers un service tiers.
    Si l'envoi échoue, un lien de courriel est proposé dans la fenêtre. */
 (function () {
-  var MAIL = 'serge.ribeiro@actalan.com';
+  var MAIL = 'operations@actalan.com';
   var API = 'https://app.actalan.com/api/public/demandes-site';
   var lang = (document.documentElement.lang || 'fr').slice(0, 2);
   if (lang !== 'en' && lang !== 'pt') lang = 'fr';
